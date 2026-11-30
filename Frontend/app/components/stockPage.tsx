@@ -3,7 +3,6 @@
 import CostumeCard from "./cards/costumeStockCard";
 import PropCard from "./cards/propStockCard";
 import ToolCard from "./cards/toolStockCard";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 interface Costume {
