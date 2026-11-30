@@ -127,7 +127,7 @@ export default function StockPage() {
                         <input type = "text" onChange = {(e) => searchCostumes(e.target.value)} placeholder = "Search the costume catalogue..." className = "text-white text-left bg-[#484848] w-full lg:w-100 p-2 rounded-full border-b-2 border-white"/>
                         <button onClick = {() => {clearAll(), loadAll()}} className = "text-white bg-[#484848] border-2 border-white rounded-full p-1" > Clear Search </button>
                     </div>  
-                    <div className = "flex flex-row w-full text-sm lg:text-xl text-white space-x-2 justify-center">
+                    <div className = "hidden flex flex-row w-full text-sm lg:text-xl text-white space-x-2 justify-center">
                         <button onClick = {() => {setTools([]), setProps([]), loadCostumes();}} className = "bg-[#323232] border-2 lg:border-4 border-[#6dabe3] p-1 lg:p-2 rounded-full transition-colors touch-manipulation active:bg-[#6dabe3] [@media(hover:hover)]:hover:bg-[#6dabe3]"> Costumes </button>
                         <button onClick = {() => {setTools([]), loadProps(), setCostumes([]);}}className = "bg-[#323232] border-2 lg:border-4 border-[#ff1200] p-1 lg:p-2 rounded-full transition-colors touch-manipulation active:bg-[#ff1200] [@media(hover:hover)]:hover:bg-[#ff1200]"> Props </button>
                         <button onClick = {() => {loadTools(), setProps([]), setCostumes([]);}}className = "bg-[#323232] border-2 lg:border-4 border-[#e97187] p-1 lg:p-2 rounded-full transition-colors touch-manipulation active:bg-[#e97187] [@media(hover:hover)]:hover:bg-[#e97187]"> Tools </button>
