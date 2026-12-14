@@ -84,10 +84,11 @@ export default function orderCard({orderId, userEmailAddress, startDate, endDate
             });
 
             if (!response.ok) {
-                throw new Error("Failed to delete order")
+                throw new Error("Failed to delete order (failed response)")
             }
+
         } catch (err) {
-            console.error("Failed to delete order");
+            console.error("Failed to delete order (failed fetch)");
         }
     };
 
@@ -102,7 +103,7 @@ export default function orderCard({orderId, userEmailAddress, startDate, endDate
                 )}
                 {pick && (
                     <div className = "flex flex-col text-left space-y-2 w-full">
-                        <div className = "flex flex-row justify-around">
+                        <div className = "flex flex-row justify-between px-5">
                             <header className = "lg:text-2xl text-white"> Order number: {orderId} | Order for: {userEmailAddress} </header>
                             <button onClick = {() => deleteOrder()}className = "text-white bg-[#484848] border-2 border-white rounded-full p-1"> Delete order </button>
                         </div>
