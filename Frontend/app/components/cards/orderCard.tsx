@@ -75,7 +75,7 @@ export default function orderCard({orderId, userEmailAddress, startDate, endDate
 
     const deleteOrder = async () => {
         try {
-            const response = await fetch('/api/Orders/Delete', {
+            const response = await fetch(`/api/Orders/Delete/${orderId}`, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',
