@@ -73,6 +73,24 @@ export default function orderCard({orderId, userEmailAddress, startDate, endDate
         }
     };
 
+    const deleteOrder = async () => {
+        try {
+            const response = await fetch('/api/Orders/Delete', {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                credentials: 'include',
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to delete order")
+            }
+        } catch (err) {
+            console.error("Failed to delete order");
+        }
+    };
+
     return (
         <main className = "flex flex-row border-b-2 border-white rounded-xl bg-[#484848] w-full px-2 py-2 space-x-5 shadow-2xl">
                 { !pick && (
@@ -84,7 +102,10 @@ export default function orderCard({orderId, userEmailAddress, startDate, endDate
                 )}
                 {pick && (
                     <div className = "flex flex-col text-left space-y-2 w-full">
-                        <header className = "lg:text-2xl text-white"> Order number: {orderId} | Order for: {userEmailAddress} </header>
+                        <div className = "flex flex-row justify-around">
+                            <header className = "lg:text-2xl text-white"> Order number: {orderId} | Order for: {userEmailAddress} </header>
+                            <button onClick = {() => deleteOrder()}className = "text-white bg-[#484848] border-2 border-white rounded-full p-1"> Delete order </button>
+                        </div>
                         <div className = "flex flex-col items-center space-y-2 overflow-y-auto w-full text-white rounded  py-5">
                             {loans.map((loan) => (<LoanCard key = {loan.loanId} loanId = {loan.loanId} orderId = {loan.orderId} startDate = {loan.startDate} endDate = {loan.endDate} costumeId = {loan.costumeId} quantity = {loan.quantity} status = {loan.status}/>))}
                         </div>

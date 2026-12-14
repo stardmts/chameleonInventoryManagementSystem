@@ -143,7 +143,8 @@ export default function IndividualStockCard({costumeId, name, group, category, c
     const removeCostume = async (costumeId) => {
         try {
             fetch (`/api/Costumes/Delete/${costumeId}`, {
-                method: 'DELETE'
+                method: 'DELETE',
+                credentials: 'include'
             })
 
             window.location.reload();

@@ -60,7 +60,7 @@ export default function OrdersPage() {
           </header>
           <div className = "flex flex-row space-x-5 w-full px-5">  
             <input type = "text" onChange = {(e) => search(e.target.value)} placeholder = "Search the orders..." className = "text-white text-left bg-[#484848] w-full lg:w-100 p-2 rounded-full border-b-2 border-white"/>
-            <button onClick = {() => {setOrders([]), loadOrders()}} className = "text-white bg-[#484848] border-2 border-white rounded-full p-1" > Clear Search </button>
+            <button onClick = {() => {setOrders([]), loadOrders()}} className = "text-white bg-[#484848] border-2 border-white rounded-full p-1"> Clear Search </button>
           </div> 
           <div className = "hidden flex flex-row w-full text-sm lg:text-xl text-white space-x-2 justify-center">
             <button className = "bg-[#323232] border-2 lg:border-4 border-[#6dabe3] p-1 lg:p-2 rounded-full transition-colors touch-manipulation active:bg-[#6dabe3] [@media(hover:hover)]:hover:bg-[#6dabe3]"> Completed </button> {/*Filter to only costumes*/}
