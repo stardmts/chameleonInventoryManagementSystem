@@ -69,6 +69,20 @@ public class LoanController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Loan not found");
         }
 
+        Loan loan = loanRepository.findById(loanId).orElse(null);
+
+        Costume costume = costumeRepository.findById(loan.getCostumeId()).orElse(null);
+
+        if (costume == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Loan not found");
+        }
+
+        Integer updatedStockCount = (costume.getInStock()) + (loan.getQuantity());
+
+        costume.setInStock(updatedStockCount);
+
+        costumeRepository.save(costume);
+
         loanRepository.deleteById(loanId);
 
         return ResponseEntity.ok("Loan succesfully deleted");
