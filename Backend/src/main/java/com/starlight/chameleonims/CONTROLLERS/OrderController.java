@@ -59,7 +59,13 @@ public class OrderController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Order not found");
         }
 
+        List<Loan> loans = loanRepository.findByOrderId(orderId);
+
         orderRepository.deleteById(orderId);
+
+        for (int i = 0; i < loans.size(); i++) {
+            loanRepository.deleteById(loans.get(i).getLoanId());
+        }
 
         String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
@@ -77,7 +83,7 @@ public class OrderController {
 
         Transaction transaction = new Transaction();
         transaction.setTransactionId(result);
-        transaction.setTransactionBody("Order: " + orderId + " has been deleted.");
+        transaction.setTransactionBody("Order: " + orderId + " has been deleted along with all loans.");
         transaction.setTransactionDate(date);
         
         transactionRepository.save(transaction);

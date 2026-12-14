@@ -93,6 +93,13 @@ public class UserController {
     @PostMapping("/AddUser")
     public User createUser(@RequestBody User user) 
     {
+
+        String hashedPassword = authService.hashPassword(user.getPasswordHash());
+
+        user.setPasswordHash(hashedPassword);
+
+        User newUser = userRepository.save(user);
+
         String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
         Random random = new Random();
@@ -114,11 +121,7 @@ public class UserController {
         
         transactionRepository.save(transaction);
 
-        String hashedPassword = authService.hashPassword(user.getPasswordHash());
-
-        user.setPasswordHash(hashedPassword);
-
-        return userRepository.save(user);
+        return newUser;
     }
     
     @PatchMapping("/UpdatePassword/{userId}")

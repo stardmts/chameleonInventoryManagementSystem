@@ -105,7 +105,7 @@ export default function orderCard({orderId, userEmailAddress, startDate, endDate
                     <div className = "flex flex-col text-left space-y-2 w-full">
                         <div className = "flex flex-row justify-between px-5">
                             <header className = "lg:text-2xl text-white"> Order number: {orderId} | Order for: {userEmailAddress} </header>
-                            <button onClick = {() => deleteOrder()}className = "text-white bg-[#484848] border-2 border-white rounded-full p-1"> Delete order </button>
+                            <button onClick = {() => {deleteOrder(), window.location.reload()}}className = "text-white bg-[#484848] border-2 border-white rounded-full p-1"> Delete order </button>
                         </div>
                         <div className = "flex flex-col items-center space-y-2 overflow-y-auto w-full text-white rounded  py-5">
                             {loans.map((loan) => (<LoanCard key = {loan.loanId} loanId = {loan.loanId} orderId = {loan.orderId} startDate = {loan.startDate} endDate = {loan.endDate} costumeId = {loan.costumeId} quantity = {loan.quantity} status = {loan.status}/>))}
