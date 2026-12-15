@@ -47,9 +47,10 @@ public class Group {
 
     public Group () {}
 
-    public Group (String groupId, String groupName, Integer groupQuantity, CostumeCategory[] categories, CostumeColour[] colours, CostumeSize[] sizes, String[] imageUrls) {
+    public Group (String groupId, String groupName, BigDecimal cost, Integer groupQuantity, CostumeCategory[] categories, CostumeColour[] colours, CostumeSize[] sizes, String[] imageUrls) {
         this.groupId = groupId;
         this.name = groupName;
+        this.cost = cost;
         this.groupQuantity = groupQuantity;
         this.categories = categories;
         this.colours = colours;
@@ -71,6 +72,14 @@ public class Group {
 
     public void setGroupName(String groupName) {
         this.name = groupName;
+    }
+
+    public BigDecimal getCost() {
+        return cost;
+    }
+
+    public void setCost(BigDecimal cost) {
+        this.cost = cost;
     }
 
     public Integer getGroupQuantity() {

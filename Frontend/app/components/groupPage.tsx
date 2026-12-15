@@ -42,7 +42,7 @@ export default function StockPage() {
                 All stock:
             </header>                
             <ul className = "flex flex-col items-center space-y-2 overflow-y-auto h-auto lg:min-h-screen w-full text-white rounded px-5 py-5">
-                {groups.map((group) => (<GroupCard key = {group.groupId} groupId = {group.groupId} name = {group.name} categories = {group.categories} colours = {group.colours} sizes = {group.sizes} groupQuantity = {group.groupQuantity} cost = {group.cost} imageUrls = {group.imageUrls}/>))}
+                {groups.map((group) => (<GroupCard key = {group.groupId} groupId = {group.groupId} groupName = {group.name} groupCategories = {group.categories} groupColours = {group.colours} groupSizes = {group.sizes} groupQuantity = {group.groupQuantity} imageUrl = {group.imageUrls}/>))}
             </ul>
         </main>   
     );
