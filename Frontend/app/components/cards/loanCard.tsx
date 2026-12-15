@@ -22,7 +22,7 @@ interface Costume {
     locationCode: string;
     lastUpdated: string;
     cost: number;
-    imageUrl: string;
+    imageUrls: string[];
 }
 
 import {useEffect, useState } from "react";
@@ -156,8 +156,8 @@ export default function loanCard({loanId, orderId, startDate, endDate, costumeId
 
     return (
         <div className = "flex flex-row items-center space-x-5 w-full bg-[#323232] p-3 rounded-xl shadow-2xl border-b-2 border-white">
-            <a href = {costume?.imageUrl}>
-                <img src={costume?.imageUrl} className="h-33 w-70 lg:h-60 lg:w-45 rounded"/>
+            <a href = {costume?.imageUrls[0]}>
+                <img src={costume?.imageUrls[0]} className="h-33 w-70 lg:h-60 lg:w-45 rounded"/>
             </a>
             <div className = "space-y-2">
                 <p className = "text-white text-sm lg:text-2xl w-full text-left px-2">
