@@ -42,7 +42,7 @@ public class Group {
     @Column(name = "sizes", columnDefinition = "text[]")
     private CostumeSize[] sizes;
 
-    @Column(name = "image_url")
+    @Column(name = "image_urls", columnDefinition = "text[]")
     private String[] imageUrls;
 
     public Group () {}
