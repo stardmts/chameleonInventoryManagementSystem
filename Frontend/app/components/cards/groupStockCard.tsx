@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+"use client";
+
+import { useState } from "react";
 
 interface Group {
     groupId: string;
@@ -18,12 +20,12 @@ export default function GroupStockCard({groupId, groupName, groupCategories, gro
     return (
         <main className = "flex flex-col lg:flex-row border-b-2 border-white rounded-xl bg-[#484848] lg:items-center w-full px-2 py-2 space-x-5 text-wrap shadow-2xl">
             <div className = "flex flex-row space-x-2 text-white w-full text-sm lg:text-2xl justify-between">
-                <div>
-                    <img src = {selectedImage} className = "h-40 w-50 lg:h-130 lg:w-120 rounded"/>
-                    <div className = "flex flex-row gap-2">
+                <div className = "flex flex-col space-y-1">
+                    <img src = {selectedImage} className = "h-40 w-50 lg:h-91 lg:w-84 rounded"/>
+                    <div className = "flex flex-row gap-1">
                         {imageUrl.map((image, index) => (
                         <button key = {`${image}-${index}`} onClick = {() => setSelectedImage(image)}>
-                            <img src = {image} className = "h-40 w-50 lg:h-65 lg:w-60 rounded"/>
+                            <img src = {image} className = "h-40 w-50 lg:h-26 lg:w-24 rounded"/>
                         </button>
                     ))}
                     </div>
