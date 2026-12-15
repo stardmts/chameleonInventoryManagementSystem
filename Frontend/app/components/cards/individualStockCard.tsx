@@ -322,7 +322,7 @@ export default function IndividualStockCard({costumeId, name, group, category, c
     return (
         <main className = "flex flex-col space-y-2 lg:space-x-10 lg:flex-row bg-[#323232] w-full lg:items-center rounded p-5 border-2 border-white rounded-xl">           
             <div className = "flex flex-row space-x-5 w-full lg:items-center lg:justify-center">              
-                <img src = {imageUrls[0]} className = "h-50 w-38 lg:h-100 lg:w-75 rounded-xl"/>
+                <img src = {imageUrls[0]} className = "h-80 w-60 lg:h-90 lg:w-60 rounded-xl"/>
                 <div>
                     <p className = "text-white text-sm lg:text-xl">
                         ID: {costumeId}

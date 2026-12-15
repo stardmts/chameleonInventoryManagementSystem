@@ -2,7 +2,7 @@
 
 import { IDetectedBarcode, Scanner } from '@yudiel/react-qr-scanner';
 import { useState } from 'react';
-import IndividualCard from './cards/individualCard';
+import IndividualStockCard from './cards/individualStockCard';
 
 interface Costume {
     costumeId: string;
@@ -54,7 +54,7 @@ export default function QrScanner() {
             case 'Individual':
             return (
                 <main className = "flex flex-col w-full min-h-screen items-center py-5 space-y-5">
-                    <IndividualCard key = {costume.costumeId} costumeId = {costume.costumeId} name = {costume.name} group = {costume.group} category = {costume.category} colour = {costume.colour} size = {costume.size} quantity = {costume.quantity} inStock = {costume.inStock} locationCode = {costume.locationCode} lastUpdated = {costume.lastUpdated} cost = {costume.cost} imageUrls = {costume.imageUrls}/>
+                    <IndividualStockCard key = {costume.costumeId} costumeId = {costume.costumeId} name = {costume.name} group = {costume.group} category = {costume.category} colour = {costume.colour} size = {costume.size} quantity = {costume.quantity} inStock = {costume.inStock} locationCode = {costume.locationCode} lastUpdated = {costume.lastUpdated} cost = {costume.cost} imageUrls = {costume.imageUrls}/>
                     <button onClick = {() => setDisplay('qrScanner')} className = "text-white p-2 bg-[#323232] border-b-2 border-[#FFFFFF] shadow-2xl rounded-[20px]"> 
                         Scan again 
                     </button>

@@ -26,7 +26,7 @@ export default function CostumeCard({costumeId, name, group, category, colour, s
             {(!clicked) && (
                 <div className = "flex flex-row space-x-2 text-white w-full text-sm lg:text-2xl justify-between">
                 <a href = {imageUrls[0]}>
-                    <img src = {imageUrls[0]} className = "h-40 w-50 lg:h-65 lg:w-60 rounded"/>
+                    <img src = {imageUrls[0]} className = "h-40 w-30 lg:h-90 lg:w-68 rounded"/>
                 </a>
                 <button onClick = {() => setClicked(!clicked)} className = "w-full px-5 lg:px-10">
                     <p>
