@@ -56,12 +56,12 @@ public class Costume {
     @Column(name = "cost")
     private BigDecimal cost;
 
-    @Column(name = "image_url")
-    private String imageUrl;
+    @Column(name = "image_urls", columnDefinition = "text[]")
+    private String[] imageUrls;
 
     public Costume () {}
 
-    public Costume(String costumeId, String name, String group, CostumeCategory[] category, CostumeColour[] colour, CostumeSize size, Integer quantity, Integer inStock, String locationCode, LocalDateTime lastUpdated, BigDecimal cost, String imageUrl) {
+    public Costume(String costumeId, String name, String group, CostumeCategory[] category, CostumeColour[] colour, CostumeSize size, Integer quantity, Integer inStock, String locationCode, LocalDateTime lastUpdated, BigDecimal cost, String[] imageUrls) {
         this.costumeId = costumeId;
         this.name = name;
         this.group = group;
@@ -73,7 +73,7 @@ public class Costume {
         this.locationCode = locationCode;
         this.lastUpdated = lastUpdated;
         this.cost = cost;
-        this.imageUrl = imageUrl;
+        this.imageUrls = imageUrls;
     }
 
     public String getCostumeId() {
@@ -164,11 +164,11 @@ public class Costume {
         this.cost = cost;
     }
 
-    public String getImageUrl() {
-        return imageUrl;
+    public String[] getImageUrls() {
+        return imageUrls;
     }
 
-    public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
+    public void setImageUrls(String[] imageUrls) {
+        this.imageUrls = imageUrls;
     }
 }

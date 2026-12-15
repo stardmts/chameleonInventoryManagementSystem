@@ -154,7 +154,7 @@ public class CostumeController {
         if (incomingUpdates.getLocationCode() != null) toUpdate.setLocationCode(incomingUpdates.getLocationCode());
         if (incomingUpdates.getLastUpdated() != null) toUpdate.setLastUpdated(incomingUpdates.getLastUpdated());
         if (incomingUpdates.getCost() != null) toUpdate.setCost(incomingUpdates.getCost());
-        if (incomingUpdates.getImageUrl() != null) toUpdate.setImageUrl(incomingUpdates.getImageUrl());
+        if (incomingUpdates.getImageUrls() != null) toUpdate.setImageUrls(incomingUpdates.getImageUrls());
 
         costumeRepository.save(toUpdate);
 
