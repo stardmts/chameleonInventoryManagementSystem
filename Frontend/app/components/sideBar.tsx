@@ -14,7 +14,8 @@ export default function SideBar() {
         <div>
           <div className = "hidden lg:flex flex-col justify-between bg-[#111111] w-45 border-r-2 border-white h-full">
             <div className = "flex flex-col">
-              <button onClick = {() => router.push('/homePage')} className = "w-full h-10 py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf]"> DashBoard </button>
+              <button onClick = {() => router.push('/homePage')} className = "w-full h-10 py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf]"> Home </button>
+              <button onClick = {() => router.push('/stockPage')} className = "w-full h-10 py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf]"> All Indvidual Stock </button>
               <button onClick = {() => router.push('/qrScanner')} className = "w-full h-10 py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf]"> QR code scanner </button>
               <button onClick = {() => router.push('/orders')} className = "w-full h-10 py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf]"> Orders </button>
               <button onClick = {() => router.push('/transactions')} className = "w-full h-10 py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf]"> Transaction Log </button>

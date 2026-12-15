@@ -1,7 +1,7 @@
 import StaffNavBar from "../components/staffNavigationBar";
 import Footer from "../components/footer";
 import SideBar from "../components/sideBar";
-import StockPage from "../components/stockPage";
+import GroupPage from "../components/groupPage";
 
 export default function HomePage() {
   return (
@@ -11,7 +11,7 @@ export default function HomePage() {
       </header>
       <div className = "flex lg:flex-row flex-col">
         <SideBar />
-        <StockPage />
+        <GroupPage />
       </div>
       <footer>
         <Footer />

@@ -1,5 +1,7 @@
 package com.starlight.chameleonims;
 
+import java.math.BigDecimal;
+
 import com.starlight.chameleonims.ENUMS.CostumeCategory;
 import com.starlight.chameleonims.ENUMS.CostumeColour;
 import com.starlight.chameleonims.ENUMS.CostumeSize;
@@ -22,6 +24,9 @@ public class Group {
     @Column(name = "group_name")
     private String name;
 
+    @Column(name = "cost")
+    private BigDecimal cost;
+
     @Column(name = "group_quantity")
     private Integer groupQuantity;
 
@@ -38,18 +43,18 @@ public class Group {
     private CostumeSize[] sizes;
 
     @Column(name = "image_url")
-    private String imageUrl;
+    private String[] imageUrls;
 
     public Group () {}
 
-    public Group (String groupId, String groupName, Integer groupQuantity, CostumeCategory[] categories, CostumeColour[] colours, CostumeSize[] sizes, String imageUrl) {
+    public Group (String groupId, String groupName, Integer groupQuantity, CostumeCategory[] categories, CostumeColour[] colours, CostumeSize[] sizes, String[] imageUrls) {
         this.groupId = groupId;
         this.name = groupName;
         this.groupQuantity = groupQuantity;
         this.categories = categories;
         this.colours = colours;
         this.sizes = sizes;
-        this.imageUrl = imageUrl;
+        this.imageUrls = imageUrls;
     }
 
     public String getGroupId() {
@@ -100,12 +105,12 @@ public class Group {
         this.sizes = sizes;
     }
 
-    public String getImageUrl() {
-        return imageUrl;
+    public String[] getImageUrl() {
+        return imageUrls;
     }
 
-    public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
+    public void setImageUrl(String[] imageUrl) {
+        this.imageUrls = imageUrl;
     }
 
 }
