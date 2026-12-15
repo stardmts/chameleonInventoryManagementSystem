@@ -120,7 +120,7 @@ export default function StockPage() {
     return (
         <main className = "flex flex-col bg-[#323232] space-y-5 min-h-screen w-full items-center">
             <header className = "text-center bg-[#484848] w-full p-0.5 border-b-2 text-white text-sm lg:text-2xl border-white">
-                All stock:
+                All Individual Stock:
             </header>                
                 <div className = "flex flex-col space-y-2 lg:flex-row justify-center lg:justify-between w-full text-sm lg:text-xl px-5">
                     <div className = "flex flex-row space-x-5 w-full">  

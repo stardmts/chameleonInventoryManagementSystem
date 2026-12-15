@@ -25,14 +25,14 @@ export default function CostumeCard({costumeId, name, group, category, colour, s
         <main className = "flex flex-col lg:flex-row border-b-2 border-white rounded-xl bg-[#484848] lg:items-center w-full px-2 py-2 space-x-5 text-wrap shadow-2xl">
             {(!clicked) && (
                 <div className = "flex flex-row space-x-2 text-white w-full text-sm lg:text-2xl justify-between">
-                <a href = {imageUrls[0]}>
-                    <img src = {imageUrls[0]} className = "h-40 w-30 lg:h-90 lg:w-68 rounded"/>
-                </a>
-                <button onClick = {() => setClicked(!clicked)} className = "w-full px-5 lg:px-10">
-                    <p>
-                        {costumeId} | {name} | Group: {group} | Hire cost: £{cost} | Colour: {colour.join(", ")} | Size: {size} |  Category: {category.join(", ")} | Total quantity: {quantity} | Currently in stock: {inStock} | Last updated: {lastUpdated} | {locationCode}
-                    </p>
-                </button>
+                    <a href = {imageUrls[0]}>
+                        <img src = {imageUrls[0]} className = "h-40 w-30 lg:h-90 lg:w-68 rounded"/>
+                    </a>
+                    <button onClick = {() => setClicked(!clicked)} className = "w-full px-5 lg:px-10">
+                        <p>
+                            {costumeId} | {name} | Group: {group} | Hire cost: £{cost} | Colour: {colour.join(", ")} | Size: {size} |  Category: {category.join(", ")} | Total quantity: {quantity} | Currently in stock: {inStock} | Last updated: {lastUpdated} | {locationCode}
+                        </p>
+                    </button>
                 </div>
                 )
             }

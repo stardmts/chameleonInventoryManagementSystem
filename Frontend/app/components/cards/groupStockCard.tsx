@@ -5,6 +5,7 @@ import { useState } from "react";
 interface Group {
     groupId: string;
     groupName: string;
+    cost: number;
     groupQuantity: number;
     groupCategories: string[];
     groupColours: string[];
@@ -13,14 +14,14 @@ interface Group {
 }
 
 
-export default function GroupStockCard({groupId, groupName, groupCategories, groupColours, groupSizes, groupQuantity, imageUrl}: Group) {
+export default function GroupStockCard({groupId, groupName, cost, groupCategories, groupColours, groupSizes, groupQuantity, imageUrl}: Group) {
 
     const [selectedImage, setSelectedImage] = useState(0)
 
     return (
         <main className = "flex flex-col lg:flex-row border-b-2 border-white rounded-xl bg-[#484848] lg:items-center w-full px-2 py-2 space-x-5 text-wrap shadow-2xl">
-            <div className = "flex flex-row space-x-2 text-white w-full text-sm lg:text-2xl justify-between">
-                <div className = "flex flex-col space-y-2">
+            <div className = "flex flex-row space-x-2 text-white w-full text-sm lg:text-2xl justify-around">
+                <div className = "flex flex-col space-y-2 items-center px-10">
                     <img src = {imageUrl[selectedImage]} className = "h-40 w-50 lg:h-90 lg:w-68 rounded"/>
                     <div className = "flex flex-row gap-1 items-center">
                         {imageUrl.map((image, index) => (
@@ -30,8 +31,8 @@ export default function GroupStockCard({groupId, groupName, groupCategories, gro
                     ))}
                     </div>
                 </div>
-                <p>
-                    {groupId} | {groupName} | {/*cost: £{cost}*/} | Colour: {groupColours.join(", ")} | Size: {groupSizes.join(", ")} |  Category: {groupCategories.join(", ")} | Total quantity: {groupQuantity} | 
+                <p className = "px-10 w-full">
+                    {groupId} | {groupName} | cost: £{cost} | Colour: {groupColours.join(", ")} | Size: {groupSizes.join(", ")} |  Category: {groupCategories.join(", ")} | Total quantity: {groupQuantity} | 
                 </p>
             </div>
         </main>
