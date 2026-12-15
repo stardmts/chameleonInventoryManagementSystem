@@ -20,12 +20,12 @@ export default function GroupStockCard({groupId, groupName, groupCategories, gro
     return (
         <main className = "flex flex-col lg:flex-row border-b-2 border-white rounded-xl bg-[#484848] lg:items-center w-full px-2 py-2 space-x-5 text-wrap shadow-2xl">
             <div className = "flex flex-row space-x-2 text-white w-full text-sm lg:text-2xl justify-between">
-                <div className = "flex flex-col space-y-1">
-                    <img src = {imageUrl[selectedImage]} className = "h-40 w-50 lg:h-91 lg:w-84 rounded"/>
+                <div className = "flex flex-col space-y-2">
+                    <img src = {imageUrl[selectedImage]} className = "h-40 w-50 lg:h-90 lg:w-68 rounded"/>
                     <div className = "flex flex-row gap-1 items-center">
                         {imageUrl.map((image, index) => (
-                        <button key = {`${image}-${index}`} onClick = {() => setSelectedImage(index)} className={`rounded border-2 transition ${selectedImage === index ? "border-grey scale-105 opacity-100" : "border-transparent opacity-60 hover:opacity-100"}`}>
-                            <img src = {image} className = "h-40 w-50 lg:h-39 lg:w-36 rounded"/>
+                        <button key = {`${image}-${index}`} onClick = {() => setSelectedImage(index)} className={`rounded border-2 transition ${selectedImage === index ? "border-grey scale-103 opacity-100" : "border-transparent opacity-60 hover:opacity-100"}`}>
+                            <img src = {image} className = "h-40 w-50 lg:h-39 lg:w-30 rounded"/>
                         </button>
                     ))}
                     </div>
