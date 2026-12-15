@@ -17,10 +17,6 @@ interface Group {
 export default function StockPage() {
 
     const [groups, setGroups] = useState<Group[]>([]);
-
-    const clearAll = () => {
-        setGroups([]);
-    }
     
     const loadGroups = async () => {
         try {
