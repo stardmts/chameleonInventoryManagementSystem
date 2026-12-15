@@ -15,16 +15,16 @@ interface Group {
 
 export default function GroupStockCard({groupId, groupName, groupCategories, groupColours, groupSizes, groupQuantity, imageUrl}: Group) {
 
-    const [selectedImage, setSelectedImage] = useState(imageUrl[0] || "")
+    const [selectedImage, setSelectedImage] = useState(0)
 
     return (
         <main className = "flex flex-col lg:flex-row border-b-2 border-white rounded-xl bg-[#484848] lg:items-center w-full px-2 py-2 space-x-5 text-wrap shadow-2xl">
             <div className = "flex flex-row space-x-2 text-white w-full text-sm lg:text-2xl justify-between">
                 <div className = "flex flex-col space-y-1">
-                    <img src = {selectedImage} className = "h-40 w-50 lg:h-91 lg:w-84 rounded"/>
+                    <img src = {imageUrl[selectedImage]} className = "h-40 w-50 lg:h-91 lg:w-84 rounded"/>
                     <div className = "flex flex-row gap-1">
                         {imageUrl.map((image, index) => (
-                        <button key = {`${image}-${index}`} onClick = {() => setSelectedImage(image)}>
+                        <button key = {`${image}-${index}`} onClick = {() => setSelectedImage(index)} className={`rounded border-2 transition ${selectedImage === index ? "border-white scale-105 opacity-100" : "border-transparent opacity-60 hover:opacity-100"}`}>
                             <img src = {image} className = "h-40 w-50 lg:h-26 lg:w-24 rounded"/>
                         </button>
                     ))}
