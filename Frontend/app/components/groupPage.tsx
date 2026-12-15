@@ -5,14 +5,14 @@ import { useEffect, useState } from "react";
 
 interface Group {
     groupId: string;
-    name: string;
-    cost: number;
+    groupName: string;
     groupQuantity: number;
-    categories: string[];
-    colours: string[];
-    sizes: string[];
-    imageUrls: string[];
+    groupCategories: string[];
+    groupColours: string[];
+    groupSizes: string[];
+    imageUrl: string[];
 }
+
 
 export default function StockPage() {
 
@@ -42,7 +42,7 @@ export default function StockPage() {
                 All stock:
             </header>                
             <ul className = "flex flex-col items-center space-y-2 overflow-y-auto h-auto lg:min-h-screen w-full text-white rounded px-5 py-5">
-                {groups.map((group) => (<GroupCard key = {group.groupId} groupId = {group.groupId} groupName = {group.name} groupCategories = {group.categories} groupColours = {group.colours} groupSizes = {group.sizes} groupQuantity = {group.groupQuantity} imageUrl = {group.imageUrls}/>))}
+                {groups.map((group) => (<GroupCard key = {group.groupId} groupId = {group.groupId} groupName = {group.groupName} groupCategories = {group.groupCategories} groupColours = {group.groupColours} groupSizes = {group.groupSizes} groupQuantity = {group.groupQuantity} imageUrl = {group.imageUrl}/>))}
             </ul>
         </main>   
     );
