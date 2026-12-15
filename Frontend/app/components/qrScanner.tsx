@@ -16,7 +16,7 @@ interface Costume {
     locationCode: string;
     lastUpdated: string;
     cost: number;
-    imageUrl: string;
+    imageUrls: string[];
 }
 
 export default function QrScanner() {
@@ -54,7 +54,7 @@ export default function QrScanner() {
             case 'Individual':
             return (
                 <main className = "flex flex-col w-full min-h-screen items-center py-5 space-y-5">
-                    <IndividualCard key = {costume.costumeId} costumeId = {costume.costumeId} name = {costume.name} group = {costume.group} category = {costume.category} colour = {costume.colour} size = {costume.size} quantity = {costume.quantity} inStock = {costume.inStock} locationCode = {costume.locationCode} lastUpdated = {costume.lastUpdated} cost = {costume.cost} imageUrl = {costume.imageUrl}/>
+                    <IndividualCard key = {costume.costumeId} costumeId = {costume.costumeId} name = {costume.name} group = {costume.group} category = {costume.category} colour = {costume.colour} size = {costume.size} quantity = {costume.quantity} inStock = {costume.inStock} locationCode = {costume.locationCode} lastUpdated = {costume.lastUpdated} cost = {costume.cost} imageUrls = {costume.imageUrls}/>
                     <button onClick = {() => setDisplay('qrScanner')} className = "text-white p-2 bg-[#323232] border-b-2 border-[#FFFFFF] shadow-2xl rounded-[20px]"> 
                         Scan again 
                     </button>
