@@ -10,12 +10,14 @@ export default function NavBar() {
     <nav className = "flex flex-col lg:w-full bg-[#111111]">
       <div className = "flex flex-row px-5 lg:px-10 py-2 items-center justify-between">
         <div className = "flex flex-row space-x-2 lg:space-x-5">
-          <a href = "https://www.starlightdance.net/chameleon" target="_blank" rel="noopener noreferrer">
+          <a href = "/" target="_blank" rel="noopener noreferrer">
             <img src = "/logos/CHAMELEON_LOGO.svg" className = "h-10 lg:h-25" />
           </a>
         </div>
         <div className = "flex flex-row text-sm lg:text-xl text-white space-x-5">
           <a href = '/' className = "hover:underline"> Home </a>
+          <a href = '/hireShop' className = "hover:underline"> Costumes </a>
+          <a href = '/' className = "hover:underline"> Contact </a>
           <a href = '/signIn' className = "hover:underline"> Sign in </a>
         </div>
       </div>

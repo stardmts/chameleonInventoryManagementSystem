@@ -1,76 +1,22 @@
 "use client";
 
-import {useState, useEffect} from "react";
-import ShopCard from "./cards/shopCard";
-
-interface Group {
-    groupId: string;
-    groupName: string;
-    cost: number;
-    groupQuantity: number;
-    groupCategories: string[];
-    groupColours: string[];
-    groupSizes: string[];
-    imageUrl: string[];
-}
-
-export default function StockPage() {
-
-    const [groups, setGroups] = useState<Group[]>([]);
-    
-    const clearAll = () => {
-        setGroups([]);
-    }
-    
-    const searchGroups = async (search: string) => {
-        try {
-                
-            if (search == "") {
-                clearAll();
-                loadGroups();
-                return;
-            }
-    
-            const response = await fetch(`/api/Groups/Search/${search}`, {credentials: 'include'})
-    
-            if(!response.ok) {
-                throw new Error('Http error' + response.status)
-            }
-    
-            const data = await response.json();
-            setGroups(data);
-                
-        } catch (err) {
-            console.error("Search error", err)
-        }
-    };
-        
-    const loadGroups = async () => {
-        try {
-            fetch('/api/Groups')
-            .then((data) => data.json())
-            .then((data) => setGroups(data))
-        } catch (err) {
-            console.error("Fetch error", err)
-        }
-    };
-
-    useEffect(() => {
-        loadGroups();
-    }, []) 
+export default function homePage() {
 
     return (
-        <main className = "flex flex-col min-h-screen bg-[#323232] items-center w-full">
-            <div className = "flex flex-row space-x-2 py-2 justify-between lg:w-375">
-                <div className = "flex flex-row space-x-2">
-                    <input type = "text" onChange = {(e) => searchGroups(e.target.value)} placeholder = "Search the catalogue..." className = "text-white text-left bg-[#484848] w-full lg:w-150 p-2 rounded-full border-b-2 border-white"/>
-                    <button onClick = {() => {clearAll(), loadGroups()}} className = "text-white bg-[#484848] border-2 border-white rounded-full p-1"> Clear Search </button>
-                </div>
-                <button className = "text-white bg-[#484848] border-2 border-white rounded-full p-1"> Filter </button>
+        <main className = "flex flex-col min-h-screen items-center w-full">
+            <div className = "flex flex-col w-full items-center bg-[#484848] p-10">
+                <img src = "/logos/CHAMELEON_LOGO.svg" className = "w-[50%]"/>
             </div>
-            <div className = "py-2 grid grid-cols-1 lg:grid-cols-5 gap-2 lg:w-375">
-                {groups.map((group) => <ShopCard key = {group.groupId} groupId = {group.groupId} groupName = {group.groupName} cost = {group.cost} groupCategories = {group.groupCategories} groupColours = {group.groupColours} groupSizes = {group.groupSizes} groupQuantity = {group.groupQuantity} imageUrl = {group.imageUrl}/>)}
+            <div className = "w-full h-[5px] bg-[linear-gradient(to_right,_#6DABE3_0%,_#6DABE3_11.11%,_#FF1100_11.11%,_#FF1100_22.22%,_#0E9729_22.22%,_#0E9729_33.33%,_#D6DE00_33.33%,_#D6DE00_44.44%,_#EC7705_44.44%,_#EC7705_55.55%,_#1CABA5_55.55%,_#1CABA5_66.66%,_#E87086_66.66%,_#E87086_77.77%,_#AD82CC_77.77%,_#AD82CC_88.88%,_#58206A_88.88%,_#58206A_100%)]"/>
+            <div className = "flex flex-row w-full justify-around py-5 bg-[#484848]">
+                <img src = "https://imagedelivery.net/hEVa-AzR_-2RoJkhVOtZXg/acc88106-598a-49a2-bb89-e2d0a2345c00/chameleonWebsite" className = "w-[32%] h-[32%] rounded"/>
+                <img src = "https://imagedelivery.net/hEVa-AzR_-2RoJkhVOtZXg/f36879c9-327b-44b8-2271-0139caed3100/chameleonWebsite" className = "w-[32%] h-[32%] rounded"/>
+                <img src = "https://imagedelivery.net/hEVa-AzR_-2RoJkhVOtZXg/f26bf4d2-ac6c-4b3c-d24c-56b293b3fe00/chameleonWebsite" className = "w-[32%] h-[32%] rounded"/>
             </div>
+            {/* Some text here*/}
+            {/* The process*/}
+            {/* View the catalogue*/}
+            {/* our story*/}
         </main>   
     );
 }

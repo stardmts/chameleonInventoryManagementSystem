@@ -6,20 +6,20 @@ export function middleware(request: NextRequest) {
 
     const { pathname } = request.nextUrl;
 
-    // Let API requests reach the Spring Boot backend.
-    // Backend Spring Security handles API authentication.
     if (pathname.startsWith('/api/')) {
         return NextResponse.next();
     }
 
     const token = request.cookies.get('AUTH_TOKEN')?.value;
 
-    // Allow homepage
     if (pathname === '/') {
         return NextResponse.next();
     }
 
-    // Handle sign-in page
+    if (pathname === '/hireShop') {
+        return NextResponse.next();
+    }
+
     if (pathname === '/signIn') {
 
         if (token) {
