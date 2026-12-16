@@ -1,6 +1,6 @@
 import NavBar from "./components/navigationBar";
 import Footer from "./components/footer";
-import SignIn from "./components/signIn";
+import HomePage from "./components/homePage";
 
 export default function Home() {
   return (
@@ -9,7 +9,7 @@ export default function Home() {
         <NavBar />
       </header>
       <div>
-        <SignIn />
+        <HomePage />
       </div>
       <footer>
         <Footer />

@@ -53,7 +53,7 @@ public class GroupController {
     @GetMapping
     public List<Group> getAllGroups() 
     {
-        return groupRepository.findAllByOrderByGroupIdAsc();
+        return groupRepository.findAll();
     }
 
     @GetMapping("/Filter/Colour/{costumeColour}")
@@ -146,10 +146,43 @@ public class GroupController {
         return groupRepository.save(group);
     }
 
+    public Boolean searchByCategory(String searchString, Group group)
+    {
+        try {
+            CostumeCategory searchCategory = CostumeCategory.valueOf(searchString.toUpperCase());
+            return Arrays.asList(group.getGroupCategories()).contains(searchCategory);
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+
+    }
+
+    public Boolean searchByColour(String searchString, Group group)
+    {
+        try {
+            CostumeColour searchColour = CostumeColour.valueOf(searchString.toUpperCase());
+            return Arrays.asList(group.getGroupColours()).contains(searchColour);
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+
+    }
+
+    public Boolean searchBySize(String searchString, Group group)
+    {
+        try {
+            CostumeSize searchSize = CostumeSize.valueOf(searchString.toUpperCase());
+            return Arrays.asList(group.getGroupSizes()).contains(searchSize);
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+
+    }
+
     @GetMapping("/Search/{searchString}")
     public List<Group> getGroupsBySearch(@PathVariable String searchString) 
     {
-        return groupRepository.findByNameContainingIgnoreCase(searchString);
+        return groupRepository.findAll().stream().filter(group -> ((group.getGroupId().contains(searchString)) || (group.getGroupName().contains(searchString)) || (searchByCategory(searchString, group)) || (searchByColour(searchString, group)) || (searchBySize(searchString, group)))).toList();
     }
     
 

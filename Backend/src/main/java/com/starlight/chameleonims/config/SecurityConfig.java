@@ -45,14 +45,8 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-
-                .requestMatchers(
-                    org.springframework.http.HttpMethod.POST,
-                    "/api/Auth/SignIn"
-                ).permitAll()
-
-                .requestMatchers("/api/Auth/**").permitAll()
-
+                .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/Auth/SignIn").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/Groups", "/api/Groups/*", "/api/Groups/Filter/**", "/api/Groups/Search/**").permitAll()
                 .anyRequest().authenticated()
             );
         http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
