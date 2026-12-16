@@ -24,7 +24,7 @@ export function middleware(request: NextRequest) {
 
         if (token) {
             return NextResponse.redirect(
-                new URL('/homePage', request.url)
+                new URL('/dashboard', request.url)
             );
         }
 
