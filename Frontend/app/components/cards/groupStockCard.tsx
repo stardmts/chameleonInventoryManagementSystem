@@ -32,7 +32,7 @@ export default function GroupStockCard({groupId, groupName, cost, groupCategorie
                     </div>
                 </div>
                 <p className = "px-10 w-full">
-                    {groupId} | {groupName} | cost: £{cost} | Colour: {groupColours.join(", ")} | Size: {groupSizes.join(", ")} |  Category: {groupCategories.join(", ")} | Total quantity: {groupQuantity} | 
+                    {groupId} | {groupName} | Colours: {groupColours.join(", ")} | Sizes: {groupSizes.join(", ")} |  Categories: {groupCategories.join(", ")} | Total quantity: {groupQuantity}
                 </p>
             </div>
         </main>

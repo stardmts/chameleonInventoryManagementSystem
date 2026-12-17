@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 interface Group {
@@ -20,12 +21,14 @@ export default function ShopCard({groupId, groupName, cost, groupCategories, gro
 
     return (
         <main className = "flex flex-col justify-center lg:items-center p-2">
-            <div className = "relative h-67 w-50 lg:h-90 lg:w-68 rounded-xl shadow-2xl border-b-2 border-white">
-                <img src = {imageUrl[selectedImage]} className = "h-full w-full rounded-xl"/>
-                <div className = "absolute bottom-2 left-0 bg-[#484848] opacity-75 w-[90%] rounded-r-xl">
-                    <h1 className = "text-white px-2"> {groupName} </h1>
+            <Link href = {`/hireShop/${groupId}`}>        
+                <div className = "relative h-67 w-50 lg:h-90 lg:w-68 rounded-xl shadow-2xl border-b-2 border-white">
+                    <img src = {imageUrl[selectedImage]} className = "h-full w-full rounded-xl"/>
+                    <div className = "absolute bottom-2 left-0 bg-[#484848] opacity-75 w-[90%] rounded-r-xl">
+                        <h1 className = "text-white px-2"> {groupName} </h1>
+                    </div>
                 </div>
-            </div>
+            </Link>
         </main>
     );
 }

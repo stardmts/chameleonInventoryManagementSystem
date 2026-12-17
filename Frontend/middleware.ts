@@ -16,7 +16,7 @@ export function middleware(request: NextRequest) {
         return NextResponse.next();
     }
 
-    if (pathname === '/hireShop') {
+    if (pathname === '/hireShop' || pathname.startsWith('/hireShop/')) {
         return NextResponse.next();
     }
 
