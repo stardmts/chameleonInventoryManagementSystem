@@ -10,7 +10,7 @@ export default function StaffNavBar() {
     <nav className = "flex flex-col lg:w-full bg-[#111111]">
       <div className = "flex flex-row px-5 lg:px-10 py-2 items-center justify-between">
         <div className = "flex flex-row space-x-2 lg:space-x-5">
-          <a href = "https://www.starlightdance.net/chameleon" target="_blank" rel="noopener noreferrer">
+          <a href = "/" target="_blank" rel="noopener noreferrer">
             <img src = "/logos/CHAMELEON_LOGO.svg" className = "h-10 lg:h-20" />
           </a>
         </div>
