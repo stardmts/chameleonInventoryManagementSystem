@@ -12,21 +12,21 @@ export default function homePage() {
                 <div className = "flex flex-col space-y-2 relative">
                     <img src = "https://imagedelivery.net/hEVa-AzR_-2RoJkhVOtZXg/acc88106-598a-49a2-bb89-e2d0a2345c00/chameleonWebsite" className = "rounded"/>
                     <p className = "text-white text-wrap"> text 1 xxx xxxx xx xxxx xxxx xxxxxx xxxx xx xxxx xxxxxx xxxx xxxxx xxxxx xxxx xxxx xxxx xxx xxxxxx xxxxxx xxxxxx xxxxx xxxxx xxxxxxx </p>
-                    <div className = "absolute bottom-20 left-0 bg-[#484848] opacity-75 rounded-r-xl">
+                    <div className = "absolute bottom-25 lg:bottom-20 left-0 bg-[#484848] opacity-75 rounded-r-xl">
                         <h1 className = "text-white px-2 font-['Calibri']">SE7EN: 2026</h1>
                     </div>
                 </div>    
                 <div className = "flex flex-col space-y-2 relative">    
                     <img src = "https://imagedelivery.net/hEVa-AzR_-2RoJkhVOtZXg/f36879c9-327b-44b8-2271-0139caed3100/chameleonWebsite" className = "rounded"/>
                     <p className = "text-white text-wrap"> text 2 xxx xxxxx x xxxxxxx xxxxx xxxxx xxxx xxx xxxxx xxxxx xxxxx xxxxx xxxxxx xxx  xxxx xx xxxx xxxxxxxx xxxx xxx xxxx xx xxx xxxxxxx </p>
-                    <div className = "absolute bottom-20 left-0 bg-[#484848] opacity-75 rounded-r-xl">
+                    <div className = "absolute bottom-25 lg:bottom-20 left-0 bg-[#484848] opacity-75 rounded-r-xl">
                         <h1 className = "text-white px-2 font-['Calibri']">WIZARD OF OZ: 2025</h1>
                     </div>
                 </div>    
                 <div className = "flex flex-col space-y-2 relative">    
                     <img src = "https://imagedelivery.net/hEVa-AzR_-2RoJkhVOtZXg/f26bf4d2-ac6c-4b3c-d24c-56b293b3fe00/chameleonWebsite" className = "rounded"/>
                     <p className = "text-white text-wrap"> text 3 xxx xx xxx xx xxx xxxx xx xxx xx xxxx xxxx xxx xx xxxx xx xxx xx xxx xxx xx xxx xxx xx xx xxx xxx xxx xxx xxxx xxx xx xxx xx xxx xxx x xx </p>
-                    <div className = "absolute bottom-20 left-0 bg-[#484848] opacity-75 rounded-r-xl">
+                    <div className = "absolute bottom-25 lg:bottom-20 left-0 bg-[#484848] opacity-75 rounded-r-xl">
                         <h1 className = "text-white px-2 font-['Calibri']">TOYBOX: 2026</h1>
                     </div>
                 </div>    
