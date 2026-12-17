@@ -6,9 +6,7 @@ import StockPage from "../components/stockPage";
 export default function AllStockPage() {
   return (
     <div>
-      <header>
-        <StaffNavBar />
-      </header>
+      <StaffNavBar />
       <div className = "flex lg:flex-row flex-col">
         <SideBar />
         <StockPage />

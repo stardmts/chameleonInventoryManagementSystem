@@ -6,9 +6,7 @@ import AddStock from "../components/addStock";
 export default function addStock() {
   return (
     <div>
-      <header>
-        <StaffNavBar />
-      </header>
+      <StaffNavBar />
       <div className = "flex lg:flex-row flex-col">
         <SideBar />
         <AddStock />

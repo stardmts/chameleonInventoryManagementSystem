@@ -5,9 +5,7 @@ import SignIn from "../components/signIn";
 export default function SignInPage() {
   return (
     <div>
-      <header>
-        <NavBar />
-      </header>
+      <NavBar />
       <div>
         <SignIn />
       </div>

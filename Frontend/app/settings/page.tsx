@@ -6,9 +6,7 @@ import UserSettings from "../components/userSettings";
 export default function SettingsPage() {
   return (
     <div>
-      <header>
-        <StaffNavBar />
-      </header>
+      <StaffNavBar />
       <div className = "flex lg:flex-row flex-col">
         <SideBar />
         <UserSettings />

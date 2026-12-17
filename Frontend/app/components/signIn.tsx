@@ -43,7 +43,7 @@ export default function SignIn() {
       }
 
       if (response.ok) {
-        router.push("/homePage")
+        router.push("/dashboard")
       }
       
     } catch (err) {

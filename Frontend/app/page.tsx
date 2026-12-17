@@ -5,9 +5,7 @@ import HomePage from "./components/homePage";
 export default function Home() {
   return (
     <div>
-      <header>
-        <NavBar />
-      </header>
+      <NavBar />
       <div>
         <HomePage />
       </div>

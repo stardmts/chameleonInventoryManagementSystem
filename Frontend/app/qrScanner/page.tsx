@@ -6,9 +6,7 @@ import SideBar from "../components/sideBar";
 export default function QrScannerPage() {
   return (
     <div>
-      <header>
-        <StaffNavBar />
-      </header>
+      <StaffNavBar />
       <div className = "flex lg:flex-row flex-col">
         <SideBar />
         <QrScanner />

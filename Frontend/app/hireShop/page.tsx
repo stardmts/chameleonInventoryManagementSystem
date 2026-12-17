@@ -5,9 +5,7 @@ import ShopPage from "../components/shopPage";
 export default function Home() {
   return (
     <div>
-      <header>
-        <NavBar />
-      </header>
+      <NavBar />
       <div>
         <ShopPage />
       </div>

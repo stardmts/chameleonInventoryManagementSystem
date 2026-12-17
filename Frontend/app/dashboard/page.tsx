@@ -6,9 +6,7 @@ import GroupPage from "../components/groupPage";
 export default function HomePage() {
   return (
     <div>
-      <header>
-        <StaffNavBar />
-      </header>
+      <StaffNavBar />
       <div className = "flex lg:flex-row flex-col">
         <SideBar />
         <GroupPage />
