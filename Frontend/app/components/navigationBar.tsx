@@ -18,10 +18,10 @@ export default function NavBar() {
           </a>
         </div>
         <div className = "hidden lg:block flex flex-row text-sm lg:text-xl text-white space-x-5">
-          <a href = '/' className = "hover:underline"> Home </a>
-          <a href = '/hireShop' className = "hover:underline"> Costumes </a>
-          <a href = '/' className = "hover:underline"> Contact </a>
-          <a href = '/signIn' className = "hover:underline"> Sign in </a>
+          <a href = '/' className = "hover:underline">Home</a>
+          <a href = '/hireShop' className = "hover:underline">Costumes</a>
+          <a href = '/' className = "hover:underline">Contact</a>
+          <a href = '/signIn' className = "hover:underline">Sign in</a>
         </div>
         <div className = "flex flex-row block lg:hidden">
             <button onClick = {() => setOpen(!open)} className = "text-white"> 
@@ -62,10 +62,10 @@ export default function NavBar() {
                   </svg>
                 </button>
                 <div className = "flex flex-col">
-                  <a href = '/' className = "text-white p-1"> Home </a>
-                  <a href = '/hireShop' className = "text-white p-1 border-t-2 border-[#484848]"> Costumes </a>
-                  <a href = '/' className = "text-white p-1 border-t-2 border-[#484848]"> Contact </a>
-                  <a href = '/signIn' className = "text-white p-1 border-t-2 border-[#484848]"> Sign in </a>
+                  <a href = '/' className = "text-white p-1">Home</a>
+                  <a href = '/hireShop' className = "text-white p-1 border-t-2 border-[#484848]">Costumes</a>
+                  <a href = '/' className = "text-white p-1 border-t-2 border-[#484848]">Contact</a>
+                  <a href = '/signIn' className = "text-white p-1 border-t-2 border-[#484848]">Sign in</a>
                 </div>
               </div>
             )}
