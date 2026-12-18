@@ -54,11 +54,28 @@ export default function productPage() {
 
     const [costumes, setCostumes] = useState<costume[] | null>(null);
 
-    const [costumesByDate, setCostumesByDate] = useState<costume[] | null>(null);
+    const [costumesByDate, setCostumesByDate] = useState<CostumeAvailability[] | null>(null);
 
     const [quantities, setQuantities] = useState<Record<string, number>>({});
 
     const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+
+    const [dateRange, setDateRange] = useState<{ from: string; to: string }>(getDefaultHireRange);
+
+    function getDefaultHireRange() {
+        const from = new Date();
+        const to = new Date(from);
+        to.setDate(from.getDate() + 14);
+
+        return {
+            from: toInputDate(from),
+            to: toInputDate(to),
+        }
+    }
+
+    function toInputDate(date: Date): string {
+        return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
+    }
 
     const updateQuantity = (costumeId: string, value: number) => {
         setQuantities((prev) => ({ ...prev, [costumeId]: value }));
@@ -94,22 +111,25 @@ export default function productPage() {
             
     }, [group_Id])
 
-    const quantityCheck: AvailabilityCheck = { 
-        groupId: group_Id,
-        startDate: " ",
-        endDate: " "
-    }
+    
 
-    const checkAvailability = async (quantityCheck) => {
+    const checkAvailability = async (startDate: string, endDate: string) => {
+
+        const quantityCheck: AvailabilityCheck = { 
+            groupId: group_Id,
+            startDate: startDate,
+            endDate: endDate
+        }
 
         const response = await fetch('/api/Groups/CheckAvailability', {
+            method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify(quantityCheck)
         })
 
-        if (!response.ok) throw new Error("Check failed")
+        if (!response.ok) throw new Error(`failed to check availability ${response.status}`)
 
         const data = await response.json();
 
@@ -140,34 +160,58 @@ export default function productPage() {
                             </div>
                             <div className = "flex flex-col bg-[#484848] rounded-[30] w-full text-white space-y-10 items-center py-5">
                                 <div className = "flex flex-row w-[80%] justify-between">
-                                    <p> date selector here</p>{/* here is the date range selector */}
+                                    <div className="flex flex-row gap-2 space-x-5 border-2 border-white p-2 text-white rounded-full font-['Calibri'] font-bold">
+                                        <label> 
+                                            FROM:  
+                                            <input type = "date" value = {dateRange.from} max = {dateRange.to || undefined} onChange = {(e) => setDateRange((prev) => ({ ...prev, from: e.target.value }))}/>
+                                        </label>
+                                        <label>
+                                            TO:  
+                                            <input type = "date" value = {dateRange.to} min = {dateRange.from || undefined} onChange = {(e) => {setDateRange((prev) => ({ ...prev, to: e.target.value })), checkAvailability(dateRange.from, dateRange.to)}}/>
+                                        </label>
+                                    </div>
                                     <button className = "border-2 border-white p-2 text-white rounded-full font-['Calibri'] font-bold"> TOTAL QUANTITY: {group.groupQuantity} </button>
                                 </div>
                                 <div className = "flex flex-col w-full">
                                     {!(costumesByDate) && (
                                         <div className = "flex flex-col w-full items-center space-y-3">
                                             {costumes?.map((costume) => (
-                                                <div key = {costume.costumeId} className = "flex flex-row w-[80%] space-x-5 justify-between">
+                                                <div key = {costume.costumeId} className = "flex flex-row w-[80%] space-x-5 justify-between border-l-2 border-t-2 border-b-2 border-white rounded-full">
                                                     <div className = "flex flex-row space-x-5 items-center">
-                                                        <div className = "bg-[#323232] p-1 rounded-full border-2 border-white items-center"> {costume.size} </div>
+                                                        <div className = "bg-[#323232] rounded-full border-r-2 border-white items-center p-2"> {costume.size} </div>
                                                         <h1 className = "font-['Calibri'] font-bold"> TOTAL QUANTITY: {costume.quantity} | CHOOSE YOUR DATES TO SEE AVAILABLE QUANTITY</h1>
                                                     </div>
                                                     <div className = "flex flex-row">
                                                         <div className = "flex flex-col space-y-0">
-                                                            <input type = "number" min = "1" max = {costume.quantity} value = {quantities[costume.costumeId] ?? ""} onChange = {(e) => updateQuantity(costume.costumeId, Number(e.target.value))} placeholder = "0" className = "bg-[#484848] lg:w-50 p-2 rounded-l-full border-t-2 border-b-2 border-l-2 border-white"/>
+                                                            <input type = "number" min = "1" max = {costume.quantity} value = {quantities[costume.size] ?? ""} onChange = {(e) => updateQuantity(costume.size, Number(e.target.value))} placeholder = "0" className = "bg-[#484848] lg:w-50 p-2 border-l-2 border-white"/>
                                                         </div> 
-                                                        <button className = "shrink-0 whitespace-nowrap text-sm text-white bg-[#323232] border-2 border-white rounded-r-full px-2 font-['Calibri'] font-bold">ADD TO CART</button>
+                                                        <button className = "shrink-0 whitespace-nowrap text-sm text-white bg-[#323232] border-l-2 border-r-2 border-white rounded-r-full px-2 font-['Calibri'] font-bold">ADD TO CART</button>
                                                     </div>
                                                 </div>
                                             ))}
                                         </div>
                                     )}
                                     {(costumesByDate) && (
-                                        <div></div>
+                                        <div className = "flex flex-col w-full items-center space-y-3">
+                                            {costumesByDate?.map((costume) => (
+                                                <div key = {costume.size} className = "flex flex-row w-[80%] space-x-5 justify-between border-l-2 border-t-2 border-b-2 border-white rounded-full">
+                                                    <div className = "flex flex-row space-x-5 items-center">
+                                                        <div className = "bg-[#323232] rounded-full border-r-2 border-white items-center p-2"> {costume.size} </div>
+                                                        <h1 className = "font-['Calibri'] font-bold"> QUANTITY AVAILABLE: {costume.quantity} </h1>
+                                                    </div>
+                                                    <div className = "flex flex-row">
+                                                        <div className = "flex flex-col space-y-0">
+                                                            <input type = "number" min = "1" max = {costume.quantity} value = {quantities[costume.size] ?? ""} onChange = {(e) => updateQuantity(costume.size, Number(e.target.value))} placeholder = "0" className = "bg-[#484848] lg:w-50 p-2 border-l-2 border-white"/>
+                                                        </div> 
+                                                        <button className = "shrink-0 whitespace-nowrap text-sm text-white bg-[#323232] border-l-2 border-r-2 border-white rounded-r-full px-2 font-['Calibri'] font-bold">ADD TO CART</button>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
                                     )}
                                     {/* here is the sizes and add to basket stuff */}
                                 </div>
-                                <button onClick = {() => setSizeGuideOpen(!sizeGuideOpen)} className = "flex flex-row items-right font-['Calibri'] font-bold">
+                                <button onClick = {() => setSizeGuideOpen(!sizeGuideOpen)} className = "flex flex-row items-right font-['Calibri'] font-bold hover:underline">
                                     SIZE GUIDE 📏
                                 </button>
                                 {(sizeGuideOpen) && (
@@ -178,7 +222,6 @@ export default function productPage() {
                                         </div>
                                     </div>
                                 )}
-                                {/* size guide on far bottom right in a pop up*/}
                                 <div className = "flex flex-row w-[80%] justify-between">
                                     <a  href = "/contact" className = "font-['Calibri'] font-bold hover:underline text-wrap w-[30%]">
                                         NOT FOUND THE RIGHT QUANTITY? CONTACT US, WE MAY HAVE MORE AVAILABLE

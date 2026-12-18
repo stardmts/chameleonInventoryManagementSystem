@@ -47,6 +47,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/Auth/SignIn").permitAll()
                 .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/Groups", "/api/Groups/*", "/api/Groups/Filter/**", "/api/Groups/Search/**").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/Groups/CheckAvailability").permitAll()
                 .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/Costumes/Group/*").permitAll()
                 .anyRequest().authenticated()
             );

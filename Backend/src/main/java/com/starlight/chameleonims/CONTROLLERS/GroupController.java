@@ -186,7 +186,7 @@ public class GroupController {
     }
     
 
-    @GetMapping("/CheckAvailability")
+    @PostMapping("/CheckAvailability")
     public List<CostumeAvailability> checkAvailability(@RequestBody AvailabilityCheck availabilityCheck) 
     {
 
