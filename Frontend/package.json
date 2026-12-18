@@ -9,11 +9,13 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@internationalized/date": "^3.12.4",
     "@tailwindcss/postcss": "^4.3.3",
     "@yudiel/react-qr-scanner": "^2.6.0",
     "next": "latest",
     "qrcode.react": "^4.2.0",
     "react": "latest",
+    "react-aria-components": "^1.23.0",
     "react-dom": "latest"
   },
   "devDependencies": {

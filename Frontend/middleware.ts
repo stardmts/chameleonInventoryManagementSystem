@@ -20,6 +20,10 @@ export function middleware(request: NextRequest) {
         return NextResponse.next();
     }
 
+    if (pathname === '/contact') {
+        return NextResponse.next();
+    }
+
     if (pathname === '/signIn') {
 
         if (token) {

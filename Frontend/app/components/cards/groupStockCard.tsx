@@ -25,10 +25,10 @@ export default function GroupStockCard({groupId, groupName, cost, groupCategorie
                     <img src = {imageUrl[selectedImage]} className = "h-40 w-50 lg:h-90 lg:w-68 rounded"/>
                     <div className = "flex flex-row gap-1 items-center">
                         {imageUrl.map((image, index) => (
-                        <button key = {`${image}-${index}`} onClick = {() => setSelectedImage(index)} className={`rounded border-2 transition ${selectedImage === index ? "border-grey scale-103 opacity-100" : "border-transparent opacity-60 hover:opacity-100"}`}>
-                            <img src = {image} className = "h-40 w-50 lg:h-39 lg:w-30 rounded"/>
-                        </button>
-                    ))}
+                            <button key = {`${image}-${index}`} onClick = {() => setSelectedImage(index)} className={`rounded border-2 transition ${selectedImage === index ? "border-grey scale-103 opacity-100" : "border-transparent opacity-60 hover:opacity-100"}`}>
+                                <img src = {image} className = "h-40 w-50 lg:h-39 lg:w-30 rounded"/>
+                            </button>
+                        ))}
                     </div>
                 </div>
                 <p className = "px-10 w-full">

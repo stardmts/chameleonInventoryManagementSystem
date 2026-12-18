@@ -1,37 +1,32 @@
 package com.starlight.chameleonims.ENUMS;
 
 public enum CostumeCategory {
-    BASICS("Basics"),
 
-    LYRICAL("Lyrical"),
+    COMMERCIAL("Commercial"),
+
+    JAZZ_AND_TAP("Jazz and Tap"),
+
+    TUTUS("Tutus"),
+
+    BALLET("Ballet"),
 
     CONTEMPORARY("Contemporary"),
 
-    JAZZ_AND_TAP("Jazz and Tap"), 
-    
-    BALLET("Ballet"),
-    
-    TUTUS("Tutus"),
-    
-    THEME_NOVELTY("Theme / Novelty"),
+    LYRICAL("Lyrical"),
+
+    UNITARDS_AND_CATSUITS("Lyrical and Catsuits"),
+
+    SKIRTS("Skirts"),
+
+    DRESSES("Dresses"),
 
     FILM_AND_MUSICALS("Film & Musicals"),
-    
-    ACROBATICS("Acrobatics"),
-    
-    COMMERCIAL("Commercial"),
-    
-    ACCESSORIES("Accessories"),
-    
-    HATS("Hats"),
 
-    FILM("Film"),
+    THEME_NOVELTY("Theme / Novelty"),
 
-    MUSICALS("Musicals"),
+    ANIMALS("Animals"),
 
-    LEOTARD("Leotards"),
-
-    DRESSES("Dresses");
+    BASICS("Basics");    
 
     private final String displayLabel;
 

@@ -61,22 +61,19 @@ export default function ShopPage() {
 
     const categoryOptions = [
         { value: 'ALL', label: 'All'},
-        { value: 'BASICS', label: 'Basics' },
-        { value: 'LYRICAL', label: 'Lyrical' },
-        { value: 'CONTEMPORARY', label: 'Contemporary' },
-        { value: 'JAZZ_AND_TAP', label: 'Jazz and Tap' },
-        { value: 'BALLET', label: 'Ballet' },
-        { value: 'TUTUS', label: 'Tutus' },
-        { value: 'THEME_NOVELTY', label: 'Theme / Novelty' },
-        { value: 'FILM_AND_MUSICALS', label: 'Film & Musicals' },
-        { value: 'ACROBATICS', label: 'Acrobatics' },
         { value: 'COMMERCIAL', label: 'Commercial' },
-        { value: 'ACCESSORIES', label: 'Accessories' },
-        { value: 'HATS', label: 'Hats' },
-        { value: 'FILM', label: 'Film' },
-        { value: 'MUSICALS', label: 'Musicals' },
+        { value: 'JAZZ_AND_TAP', label: 'Jazz and Tap' },
+        { value: 'TUTUS', label: 'Tutus' },
+        { value: 'BALLET', label: 'Ballet' },
+        { value: 'CONTEMPORARY', label: 'Contemporary' },
+        { value: 'LYRICAL', label: 'Lyrical' },
+        { value: 'LYRICAL_AND_CATSUITS', label: 'Lyrical and Catsuits'},
+        { value: 'SKIRTS', label: 'Skirts'},
         { value: 'DRESSES', label: 'Dresses' },
-        { value: 'LEOTARD', label: 'Leotards' },
+        { value: 'FILM_AND_MUSICALS', label: 'Film & Musicals' },
+        { value: 'THEME_NOVELTY', label: 'Theme / Novelty' },
+        { value: 'ANIMALS', label: 'Animals'},
+        { value: 'BASICS', label: 'Basics' },
     ];
 
     const loadSpecificCategory = async (chosenCategory) => {

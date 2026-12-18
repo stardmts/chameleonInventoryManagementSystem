@@ -31,7 +31,7 @@ export default function StockPage() {
 
     useEffect(() => {
         loadGroups();
-    }, []) 
+    }, [])
 
     return (
         <main className = "flex flex-col bg-[#323232] space-y-5 min-h-screen w-full items-center">
