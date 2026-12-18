@@ -4,14 +4,26 @@ import com.starlight.chameleonims.ENUMS.CostumeSize;
 
 public class CostumeAvailability {
 
+    private String costumeId;
+
     private CostumeSize size;
+
     private Integer quantity;
 
     public CostumeAvailability () {}
 
-    public CostumeAvailability(CostumeSize size, Integer quantity) {
+    public CostumeAvailability(String costumeId, CostumeSize size, Integer quantity) {
+        this.costumeId = costumeId;
         this.size = size;
         this.quantity = quantity;
+    }
+
+    public String getCostumeId() {
+        return costumeId;
+    }
+
+    public void setCostumeId(String costumeId) {
+        this.costumeId = costumeId;
     }
 
     public CostumeSize getSize() {

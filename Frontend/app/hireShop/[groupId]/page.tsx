@@ -34,6 +34,7 @@ interface costume {
 }
 
 interface CostumeAvailability {
+    costumeId: string;
     size: string;
     quantity: number;
 }
@@ -183,7 +184,7 @@ export default function productPage() {
                                                     </div>
                                                     <div className = "flex flex-row">
                                                         <div className = "flex flex-col space-y-0">
-                                                            <input type = "number" min = "1" max = {costume.quantity} value = {quantities[costume.size] ?? ""} onChange = {(e) => updateQuantity(costume.size, Number(e.target.value))} placeholder = "0" className = "bg-[#484848] lg:w-50 p-2 border-l-2 border-white"/>
+                                                            <input type = "number" min = "1" max = {costume.quantity} value = {quantities[costume.costumeId] ?? ""} onChange = {(e) => updateQuantity(costume.costumeId, Number(e.target.value))} placeholder = "0" className = "bg-[#484848] lg:w-50 p-2 border-l-2 border-white"/>
                                                         </div> 
                                                         <button className = "shrink-0 whitespace-nowrap text-sm text-white bg-[#323232] border-l-2 border-r-2 border-white rounded-r-full px-2 font-['Calibri'] font-bold">ADD TO CART</button>
                                                     </div>
@@ -194,14 +195,14 @@ export default function productPage() {
                                     {(costumesByDate) && (
                                         <div className = "flex flex-col w-full items-center space-y-3">
                                             {costumesByDate?.map((costume) => (
-                                                <div key = {costume.size} className = "flex flex-row w-[80%] space-x-5 justify-between border-l-2 border-t-2 border-b-2 border-white rounded-full">
+                                                <div key = {costume.costumeId} className = "flex flex-row w-[80%] space-x-5 justify-between border-l-2 border-t-2 border-b-2 border-white rounded-full">
                                                     <div className = "flex flex-row space-x-5 items-center">
                                                         <div className = "bg-[#323232] rounded-full border-r-2 border-white items-center p-2"> {costume.size} </div>
                                                         <h1 className = "font-['Calibri'] font-bold"> QUANTITY AVAILABLE: {costume.quantity} </h1>
                                                     </div>
                                                     <div className = "flex flex-row">
                                                         <div className = "flex flex-col space-y-0">
-                                                            <input type = "number" min = "1" max = {costume.quantity} value = {quantities[costume.size] ?? ""} onChange = {(e) => updateQuantity(costume.size, Number(e.target.value))} placeholder = "0" className = "bg-[#484848] lg:w-50 p-2 border-l-2 border-white"/>
+                                                            <input type = "number" min = "1" max = {costume.quantity} value = {quantities[costume.costumeId] ?? ""} onChange = {(e) => updateQuantity(costume.costumeId, Number(e.target.value))} placeholder = "0" className = "bg-[#484848] lg:w-50 p-2 border-l-2 border-white"/>
                                                         </div> 
                                                         <button className = "shrink-0 whitespace-nowrap text-sm text-white bg-[#323232] border-l-2 border-r-2 border-white rounded-r-full px-2 font-['Calibri'] font-bold">ADD TO CART</button>
                                                     </div>
