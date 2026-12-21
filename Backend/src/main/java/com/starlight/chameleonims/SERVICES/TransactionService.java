@@ -44,7 +44,7 @@ public class TransactionService {
         Transaction transaction = new Transaction();
         
         transaction.setTransactionId(result);
-        transaction.setTransactionBody(body + "| by: " + (user.getFirstName()) + " " + (user.getSecondName()));
+        transaction.setTransactionBody(body + " | by: " + (user.getFirstName()) + " " + (user.getSecondName()));
         transaction.setTransactionDate(date);
         
         transactionRepository.save(transaction);
