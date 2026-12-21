@@ -24,6 +24,10 @@ export function middleware(request: NextRequest) {
         return NextResponse.next();
     }
 
+    if (pathname === '/cart') {
+        return NextResponse.next();
+    }
+
     if (pathname === '/signIn') {
 
         if (token) {

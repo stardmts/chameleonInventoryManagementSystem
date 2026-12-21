@@ -12,7 +12,7 @@ export default function NavBar() {
   const [signedIn, setSignedIn] = useState(false);
 
   useEffect(() => {
-    fetch("http://localhost:8080/api/Auth/me", { credentials: "include" })
+    fetch("/api/Auth/me", { credentials: "include" })
       .then((res) => setSignedIn(res.ok))
       .catch(() => setSignedIn(false));
   }, []);
