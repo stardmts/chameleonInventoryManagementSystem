@@ -52,10 +52,6 @@ export default function AddCostume() {
 
     const [isGroup, setIsGroup] = useState(false);
 
-    const [groupId, setGroupId] = useState('');
-
-    const [groupName, setGroupName] = useState('');
-
     const qrRefG = useRef(null);
 
     const [file, setFile] = useState(null);
@@ -80,8 +76,8 @@ export default function AddCostume() {
     }
 
     const groupData: group = {
-        groupId: groupId,
-        groupName: groupName,
+        groupId: group,
+        groupName: name,
         groupQuantity: Number(quantity),
         groupCategory: selectedCategories,
         groupColour: selectedColours,
@@ -89,8 +85,6 @@ export default function AddCostume() {
     }
 
     const resetAllGroup = () => {
-        setGroupId("")
-        setGroupName("")
         setIsGroup(false);
     }
 
@@ -396,21 +390,6 @@ export default function AddCostume() {
                         <input type="checkbox" name="myCheckbox" onChange={(e) => setIsGroup(!isGroup)}/>
                     </div>
                 </div>
-                {isGroup && (
-                    <div className = "flex flex-col w-full lg:w-auto space-y-4 text-white text-left">
-                        <div className = "h-[2px] lg:h-[3px] bg-white" />
-                        <div className = "flex flex-col w-full lg:w-auto space-y-2">
-                            <div className = "flex flex-col space-y-0">
-                                <header className = "text-white text-sm lg:text-xl"> Enter the group id </header>
-                                <input type = "text" value = {groupId} onChange = {(e) => setGroupId(e.target.value)} placeholder = "Enter the group id..." className = "bg-[#484848] w-full p-2 rounded-full border-b-2 border-white"/>
-                            </div>
-                            <div className = "flex flex-col space-y-0">
-                                <header className = "text-white text-sm lg:text-xl"> Enter the group name </header>
-                                <input type = "text" value = {groupName} onChange = {(e) => setGroupName(e.target.value)} placeholder = "Enter the group name..." className = "bg-[#484848] w-full p-2 rounded-full border-b-2 border-white"/>
-                            </div>
-                        </div>
-                    </div>
-                )}
                 <div className = "flex flex-col space-y-0">
                     <button onClick = {() => {createCostume(costumeData, groupData);}} className = "p-2 bg-[#484848] rounded-full touch-manipulation active:bg-[#323232] [@media(hover:hover)]:hover:bg-[#262626] shadow-2xl"> Submit </button>
                 </div>
