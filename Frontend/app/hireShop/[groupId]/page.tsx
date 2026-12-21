@@ -213,9 +213,9 @@ export default function productPage() {
                                     {!(costumesByDate) && (
                                         <div className = "flex flex-col w-full items-center space-y-3">
                                             {costumes?.map((costume) => (
-                                                <div key = {costume.costumeId} className = "flex flex-row w-[80%] space-x-5 justify-between border-l-2 border-t-2 border-r-2 border-b-2 border-white rounded-full">
+                                                <div key = {costume.costumeId} className = "flex flex-row w-[80%] space-x-5 justify-between border-t-2 border-r-2 border-b-2 border-white rounded-full">
                                                     <div className = "flex flex-row space-x-5 items-center">
-                                                        <div className = "bg-[#323232] rounded-full border-r-2 border-white items-center p-2"> {costume.size?.displayLabel} </div>
+                                                        <div className = "bg-[#323232] rounded-full border-l-2 border-r-2 border-white items-center p-2 px-3"> {costume.size?.displayLabel} </div>
                                                         <h1 className = "font-['Calibri'] font-bold"> TOTAL QUANTITY: {costume.quantity} | CHOOSE YOUR DATES TO SEE AVAILABLE QUANTITY</h1>
                                                     </div>
                                                 </div>
@@ -225,9 +225,9 @@ export default function productPage() {
                                     {(costumesByDate) && (
                                         <div className = "flex flex-col w-full items-center space-y-3">
                                             {costumesByDate?.map((costume) => (
-                                                <div key = {costume.costumeId} className = "flex flex-row w-[80%] space-x-5 justify-between border-l-2 border-t-2 border-b-2 border-white rounded-full">
+                                                <div key = {costume.costumeId} className = "flex flex-row w-[80%] space-x-5 justify-between border-t-2 border-b-2 border-white rounded-full">
                                                     <div className = "flex flex-row space-x-5 items-center">
-                                                        <div className = "bg-[#323232] rounded-full border-r-2 border-white items-center p-2"> {costume.size?.displayLabel} </div>
+                                                        <div className = "bg-[#323232] rounded-full border-l-2 border-r-2 border-white items-center p-2"> {costume.size?.displayLabel} </div>
                                                         <h1 className = "font-['Calibri'] font-bold"> QUANTITY AVAILABLE: {costume.quantity} </h1>
                                                     </div>
                                                     <div className = "flex flex-row">
