@@ -89,7 +89,7 @@ export default function NavBar() {
         </div>
         <div className = "hidden lg:flex flex-col space-y-2">
           <a href = '/cart' className = "text-white text-xl font-['Calibri'] font-bold items-right">🛒 CART</a>
-          <div className = "hidden lg:flex flex-col text-xl text-white space-x-5">
+          <div className = "hidden lg:flex flex-row text-xl text-white space-x-5">
             <a href = '/' className = "hover:underline font-['Calibri'] font-bold">HOME</a>
             <a href = '/hireShop' className = "hover:underline font-['Calibri'] font-bold">COSTUMES</a>
             <a href = '/' className = "hover:underline font-['Calibri'] font-bold">CONTACT</a>
