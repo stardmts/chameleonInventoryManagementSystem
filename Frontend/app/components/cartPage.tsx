@@ -68,7 +68,7 @@ export default function Cart() {
             {items.map(([itemId, quantity]) => (
             <div className = "border-2 border-[#323232] text-white"> 
                 <div className = "flex flex-row">
-                    <img src = {costumes.find((costume) => costume.costumeId === itemId)?.imageUrls?.[0]} className = "w-[30%] h-[40%]"/>
+                    <img src = {costumes.find((costume) => costume.costumeId === itemId)?.imageUrls?.[0]} className = "w-[15%] h-[20%]"/>
                     <div className = "flex flex-col w-full">
                         <h1 className = "text-white text-[1.5rem] font-['Calibri'] font-bold text-left w-[80%]">{itemId}</h1>
                         <div className = "flex flex-row w-full">
