@@ -74,7 +74,7 @@ export default function AddCostume() {
         locationCode: locationCode,
         lastUpdated: null,
         cost: Number(cost),
-        imageUrl: [""] /* uploadedUrl */
+        imageUrl: ["hello"] /* uploadedUrl */
     }
 
     const groupData: Group = {
