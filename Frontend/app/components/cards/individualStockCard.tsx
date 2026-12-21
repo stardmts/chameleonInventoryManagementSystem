@@ -521,7 +521,7 @@ export default function IndividualStockCard({costumeId, name, group, category, c
                                 ))}
                             </div>
                             <div className = "flex flex-col space-y-0">
-                                <button onClick = {() => updateCostume(costumeData)} className = "p-2 bg-[#484848] rounded-full touch-manipulation active:bg-[#323232] [@media(hover:hover)]:hover:bg-[#262626] shadow-2xl"> Submit </button>
+                                <button onClick = {() => {updateCostume(costumeData), setUpdate(!update)}} className = "p-2 bg-[#484848] rounded-full touch-manipulation active:bg-[#323232] [@media(hover:hover)]:hover:bg-[#262626] shadow-2xl"> Submit </button>
                             </div>
                         </div>
                         {/*<QRCodeCanvas value = {costumeData?.costumeId}/> */}

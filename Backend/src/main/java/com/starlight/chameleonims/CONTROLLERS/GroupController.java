@@ -143,7 +143,14 @@ public class GroupController {
         
         transactionRepository.save(transaction);
 
-        return groupRepository.save(group);
+        Group exisiting_group_check = groupRepository.findById(group.getGroupId()).orElse(null);
+
+        if (exisiting_group_check == null) {
+            return groupRepository.save(group);
+        }
+
+        return null;
+        
     }
 
     public Boolean searchByCategory(String searchString, Group group)
