@@ -1,13 +1,12 @@
 package com.starlight.chameleonims.CONTROLLERS;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -22,10 +21,9 @@ import com.starlight.chameleonims.DTOS.PasswordReset;
 import com.starlight.chameleonims.DTOS.UserDTO;
 import com.starlight.chameleonims.ENUMS.UserRole;
 import com.starlight.chameleonims.REPOSITORIES.CartRepository;
-import com.starlight.chameleonims.REPOSITORIES.TransactionRepository;
 import com.starlight.chameleonims.REPOSITORIES.UserRepository;
 import com.starlight.chameleonims.SERVICES.AuthService;
-import com.starlight.chameleonims.Transaction;
+import com.starlight.chameleonims.SERVICES.TransactionService;
 import com.starlight.chameleonims.User;
 
 @RestController
@@ -33,18 +31,18 @@ import com.starlight.chameleonims.User;
 public class UserController {
 
     private final CartRepository cartRepository;
-
-    private final TransactionRepository transactionRepository;
     
     private final UserRepository userRepository;
 
     private final AuthService authService;
 
-    public UserController(TransactionRepository transactionRepository, UserRepository userRepository, AuthService authService, CartRepository cartRepository) {
-        this.transactionRepository = transactionRepository;
+    private final TransactionService transactionService;
+
+    public UserController(UserRepository userRepository, AuthService authService, CartRepository cartRepository, TransactionService transactionService) {
         this.userRepository = userRepository;
         this.authService = authService;
         this.cartRepository = cartRepository;
+        this.transactionService = transactionService;
     }
 
     @GetMapping
@@ -64,7 +62,7 @@ public class UserController {
     }
     
     @DeleteMapping("/Delete/{userId}")
-    public ResponseEntity<?> deleteUserById(@PathVariable String userId)
+    public ResponseEntity<?> deleteUserById(Authentication authentication, @PathVariable String userId)
     {
         if (!userRepository.existsById(userId)) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found");
@@ -72,32 +70,13 @@ public class UserController {
 
         userRepository.deleteById(userId);
 
-        String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-        Random random = new Random();
-        StringBuilder sb = new StringBuilder(6);
-            
-        for (int i = 0; i < 6; i++) {
-            int index = random.nextInt(CHARACTERS.length());
-            sb.append(CHARACTERS.charAt(index));
-        }
-
-        String result = sb.toString();
-
-        LocalDateTime date = LocalDateTime.now();
-
-        Transaction transaction = new Transaction();
-        transaction.setTransactionId(result);
-        transaction.setTransactionBody("User: " + userId + " has been deleted.");
-        transaction.setTransactionDate(date);
-        
-        transactionRepository.save(transaction);
+        transactionService.createTransaction(authentication, "User: " + userId + " has been deleted.");
 
         return ResponseEntity.ok("User succesfully deleted");
     }
 
     @PostMapping("/AddUser")
-    public User createUser(@RequestBody User user) 
+    public User createUser(Authentication authentication, @RequestBody User user) 
     {
         String hashedPassword = authService.hashPassword(user.getPasswordHash());
 
@@ -105,30 +84,11 @@ public class UserController {
 
         User newUser = userRepository.save(user);
 
-        String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-        Random random = new Random();
-        StringBuilder sb = new StringBuilder(6);
-            
-        for (int i = 0; i < 6; i++) {
-            int index = random.nextInt(CHARACTERS.length());
-            sb.append(CHARACTERS.charAt(index));
-        }
-
-        String result = sb.toString();
-
-        LocalDateTime date = LocalDateTime.now();
-
-        Transaction transaction = new Transaction();
-        transaction.setTransactionId(result);
-        transaction.setTransactionBody("User: " + user.getUserId() + " has been created.");
-        transaction.setTransactionDate(date);
+        transactionService.createTransaction(authentication, "User: " + user.getUserId() + " has been created.");
 
         Cart cart = new Cart(null, user.getUserId(), Map.of());
 
         cartRepository.save(cart);
-        
-        transactionRepository.save(transaction);
 
         return newUser;
     }

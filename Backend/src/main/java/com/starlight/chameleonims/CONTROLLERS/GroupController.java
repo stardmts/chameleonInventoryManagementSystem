@@ -1,14 +1,13 @@
 package com.starlight.chameleonims.CONTROLLERS;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Random;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,14 +27,11 @@ import com.starlight.chameleonims.Loan;
 import com.starlight.chameleonims.REPOSITORIES.CostumeRepository;
 import com.starlight.chameleonims.REPOSITORIES.GroupRepository;
 import com.starlight.chameleonims.REPOSITORIES.LoanRepository;
-import com.starlight.chameleonims.REPOSITORIES.TransactionRepository;
-import com.starlight.chameleonims.Transaction;
+import com.starlight.chameleonims.SERVICES.TransactionService;
 
 @RestController
 @RequestMapping("/api/Groups")
 public class GroupController {
-
-    private final TransactionRepository transactionRepository;
     
     private final GroupRepository groupRepository;
 
@@ -43,11 +39,13 @@ public class GroupController {
 
     private final LoanRepository loanRepository;
 
-    public GroupController(TransactionRepository transactionRepository, GroupRepository groupRepository, CostumeRepository costumeRepository, LoanRepository loanRepository) {
-        this.transactionRepository = transactionRepository;
+    private final TransactionService transactionService;
+
+    public GroupController(GroupRepository groupRepository, CostumeRepository costumeRepository, LoanRepository loanRepository, TransactionService transactionService) {
         this.groupRepository = groupRepository;
         this.costumeRepository = costumeRepository;
         this.loanRepository = loanRepository;
+        this.transactionService = transactionService;
     }
 
     @GetMapping
@@ -87,7 +85,7 @@ public class GroupController {
     }
     
     @DeleteMapping("/Delete/{groupId}")
-    public ResponseEntity<?> deleteGroupById(@PathVariable String groupId)
+    public ResponseEntity<?> deleteGroupById(Authentication authentication, @PathVariable String groupId)
     {
         if (!groupRepository.existsById(groupId)) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Group not found");
@@ -95,53 +93,18 @@ public class GroupController {
 
         groupRepository.deleteById(groupId);
 
-        String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-        Random random = new Random();
-        StringBuilder sb = new StringBuilder(6);
-            
-        for (int i = 0; i < 6; i++) {
-            int index = random.nextInt(CHARACTERS.length());
-            sb.append(CHARACTERS.charAt(index));
-        }
-
-        String result = sb.toString();
-
-        LocalDateTime date = LocalDateTime.now();
-
-        Transaction transaction = new Transaction();
-        transaction.setTransactionId(result);
-        transaction.setTransactionBody("Group: " + groupId + " has been deleted.");
-        transaction.setTransactionDate(date);
         
-        transactionRepository.save(transaction);
+        transactionService.createTransaction(authentication, "Group: " + groupId + " has been deleted.");
+
 
         return ResponseEntity.ok("Group succesfully deleted");
     }
 
     @PostMapping("/AddGroup")
-    public Group createGroup(@RequestBody Group group) 
+    public Group createGroup(Authentication authentication, @RequestBody Group group) 
     {
-        String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-        Random random = new Random();
-        StringBuilder sb = new StringBuilder(6);
-            
-        for (int i = 0; i < 6; i++) {
-            int index = random.nextInt(CHARACTERS.length());
-            sb.append(CHARACTERS.charAt(index));
-        }
-
-        String result = sb.toString();
-
-        LocalDateTime date = LocalDateTime.now();
-
-        Transaction transaction = new Transaction();
-        transaction.setTransactionId(result);
-        transaction.setTransactionBody("Group: " + group.getGroupName() + " has been created.");
-        transaction.setTransactionDate(date);
         
-        transactionRepository.save(transaction);
+        transactionService.createTransaction(authentication,  "Group: " + group.getGroupName() + " has been created.");
 
         Group exisiting_group_check = groupRepository.findById(group.getGroupId()).orElse(null);
 

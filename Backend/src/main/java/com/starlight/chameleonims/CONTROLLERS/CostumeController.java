@@ -3,10 +3,10 @@ package com.starlight.chameleonims.CONTROLLERS;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Random;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -21,25 +21,24 @@ import com.starlight.chameleonims.ENUMS.CostumeSize;
 import com.starlight.chameleonims.Group;
 import com.starlight.chameleonims.REPOSITORIES.CostumeRepository;
 import com.starlight.chameleonims.REPOSITORIES.GroupRepository;
-import com.starlight.chameleonims.REPOSITORIES.TransactionRepository;
-import com.starlight.chameleonims.Transaction;
+import com.starlight.chameleonims.SERVICES.TransactionService;
 
 @RestController
 @RequestMapping("/api/Costumes")
 public class CostumeController {
-
-    private final TransactionRepository transactionRepository;
     
     private final CostumeRepository costumeRepository;
 
     private final GroupRepository groupRepository;
 
+    private final TransactionService transactionService;
+
     //private final ImageService imageService;
 
-    public CostumeController(TransactionRepository transactionRepository, CostumeRepository costumeRepository, GroupRepository groupRepository) {
-        this.transactionRepository = transactionRepository;
+    public CostumeController(CostumeRepository costumeRepository, GroupRepository groupRepository, TransactionService transactionService) {
         this.costumeRepository = costumeRepository;
         this.groupRepository = groupRepository;
+        this.transactionService = transactionService;
         //this.imageService = imageService;
     }
 
@@ -62,32 +61,13 @@ public class CostumeController {
     }
     
     @DeleteMapping("/Delete/{costumeId}")
-    public ResponseEntity<?> deleteCostumeById(@PathVariable String costumeId) 
+    public ResponseEntity<?> deleteCostumeById(Authentication authentication, @PathVariable String costumeId) 
     {
         if (!costumeRepository.existsById(costumeId)) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Costume doesnt exist");
         }
 
-        String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-        Random random = new Random();
-        StringBuilder sb = new StringBuilder(6);
-            
-        for (int i = 0; i < 6; i++) {
-            int index = random.nextInt(CHARACTERS.length());
-            sb.append(CHARACTERS.charAt(index));
-        }
-
-        String result = sb.toString();
-
-        LocalDateTime date = LocalDateTime.now();
-
-        Transaction transaction = new Transaction();
-        transaction.setTransactionId(result);
-        transaction.setTransactionBody("Costume: " + costumeId + " has been deleted.");
-        transaction.setTransactionDate(date);
-        
-        transactionRepository.save(transaction);
+        transactionService.createTransaction(authentication, "Costume: " + costumeId + " has been deleted.");
 
         costumeRepository.deleteById(costumeId);
 
@@ -95,28 +75,12 @@ public class CostumeController {
     }
 
     @PostMapping("/AddCostume")
-    public Costume createCostume(@RequestBody Costume costume) 
+    public Costume createCostume(Authentication authentication, @RequestBody Costume costume) 
     {
-        String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-        Random random = new Random();
-        StringBuilder sb = new StringBuilder(6);
-            
-        for (int i = 0; i < 6; i++) {
-            int index = random.nextInt(CHARACTERS.length());
-            sb.append(CHARACTERS.charAt(index));
-        }
-
-        String result = sb.toString();
 
         LocalDateTime date = LocalDateTime.now();
 
-        Transaction transaction = new Transaction();
-        transaction.setTransactionId(result);
-        transaction.setTransactionBody("Costume: " + costume.getCostumeId() + " has been created.");
-        transaction.setTransactionDate(date);
-        
-        transactionRepository.save(transaction);
+        transactionService.createTransaction(authentication, "Costume: " + costume.getCostumeId() + " has been created.");
 
         costume.setLastUpdated(date);
 
@@ -140,7 +104,7 @@ public class CostumeController {
     }
 
     @PatchMapping("/Update/{costumeId}")
-    public ResponseEntity<?> updateCostumeById(@PathVariable String costumeId, @RequestBody Costume incomingUpdates)
+    public ResponseEntity<?> updateCostumeById(Authentication authentication, @PathVariable String costumeId, @RequestBody Costume incomingUpdates)
     {
         Costume toUpdate = costumeRepository.findById(costumeId).orElseThrow(() -> new RuntimeException("Costume not found"));
 
@@ -158,27 +122,7 @@ public class CostumeController {
 
         costumeRepository.save(toUpdate);
 
-        String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-        Random random = new Random();
-        StringBuilder sb = new StringBuilder(6);
-            
-        for (int i = 0; i < 6; i++) {
-            int index = random.nextInt(CHARACTERS.length());
-            sb.append(CHARACTERS.charAt(index));
-        }
-
-        String result = sb.toString();
-
-        LocalDateTime date = LocalDateTime.now();
-
-
-        Transaction transaction = new Transaction();
-        transaction.setTransactionId(result);
-        transaction.setTransactionBody("Costume: " + costumeId + " has been updated.");
-        transaction.setTransactionDate(date);
-        
-        transactionRepository.save(transaction);
+        transactionService.createTransaction(authentication, "Costume: " + costumeId + " has been updated.");
 
         return ResponseEntity.ok("Costume updated successfully");
     }

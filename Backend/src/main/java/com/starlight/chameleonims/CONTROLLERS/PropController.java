@@ -1,11 +1,10 @@
 package com.starlight.chameleonims.CONTROLLERS;
 
-import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Random;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -17,21 +16,20 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.starlight.chameleonims.Prop;
 import com.starlight.chameleonims.REPOSITORIES.PropRepository;
-import com.starlight.chameleonims.REPOSITORIES.TransactionRepository;
-import com.starlight.chameleonims.Transaction;
+import com.starlight.chameleonims.SERVICES.TransactionService;
 
 
 @RestController
 @RequestMapping("/api/Props")
 public class PropController {
 
-    private final TransactionRepository transactionRepository;
+    private final TransactionService transactionService;
 
     private final PropRepository propRepository;
 
-    public PropController(TransactionRepository transactionRepository, PropRepository propRepository) {
-        this.transactionRepository = transactionRepository;
+    public PropController(PropRepository propRepository, TransactionService transactionService) {
         this.propRepository = propRepository;
+        this.transactionService = transactionService;
     }
 
     @GetMapping
@@ -47,32 +45,13 @@ public class PropController {
     }
     
     @DeleteMapping("/Delete/{propId}")
-    public ResponseEntity<?> deletePropById(@PathVariable String propId) 
+    public ResponseEntity<?> deletePropById(Authentication authentication, @PathVariable String propId) 
     {
         if (!propRepository.existsById(propId)) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Prop doesnt exist");
         }
 
-        String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-        Random random = new Random();
-        StringBuilder sb = new StringBuilder(6);
-            
-        for (int i = 0; i < 6; i++) {
-            int index = random.nextInt(CHARACTERS.length());
-            sb.append(CHARACTERS.charAt(index));
-        }
-
-        String result = sb.toString();
-
-        LocalDateTime date = LocalDateTime.now();
-
-        Transaction transaction = new Transaction();
-        transaction.setTransactionId(result);
-        transaction.setTransactionBody("Prop: " + propId + " has been deleted.");
-        transaction.setTransactionDate(date);
-        
-        transactionRepository.save(transaction);
+        transactionService.createTransaction(authentication, "Prop: " + propId + " has been deleted.");
 
         propRepository.deleteById(propId);
 
@@ -80,34 +59,16 @@ public class PropController {
     }
 
     @PostMapping("/AddProp")
-    public Prop createProp(@RequestBody Prop prop) 
+    public Prop createProp(Authentication authentication, @RequestBody Prop prop) 
     {
-        String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-        Random random = new Random();
-        StringBuilder sb = new StringBuilder(6);
-            
-        for (int i = 0; i < 6; i++) {
-            int index = random.nextInt(CHARACTERS.length());
-            sb.append(CHARACTERS.charAt(index));
-        }
-
-        String result = sb.toString();
-
-        LocalDateTime date = LocalDateTime.now();
-
-        Transaction transaction = new Transaction();
-        transaction.setTransactionId(result);
-        transaction.setTransactionBody("Prop: " + prop.getPropId() + " has been deleted.");
-        transaction.setTransactionDate(date);
         
-        transactionRepository.save(transaction);
+        transactionService.createTransaction(authentication, "Prop: " + prop.getPropId() + " has been deleted.");
 
         return propRepository.save(prop);
     }
 
     @PatchMapping("/Update/{propId}")
-    public ResponseEntity<?> updatePropById(@PathVariable String propId, @RequestBody Prop incomingUpdates)
+    public ResponseEntity<?> updatePropById(Authentication authentication, @PathVariable String propId, @RequestBody Prop incomingUpdates)
     {
         Prop toUpdate = propRepository.findById(propId).orElseThrow(() -> new RuntimeException("Prop not found"));
 
@@ -121,26 +82,8 @@ public class PropController {
 
         propRepository.save(toUpdate);
 
-        String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-        Random random = new Random();
-        StringBuilder sb = new StringBuilder(6);
-            
-        for (int i = 0; i < 6; i++) {
-            int index = random.nextInt(CHARACTERS.length());
-            sb.append(CHARACTERS.charAt(index));
-        }
-
-        String result = sb.toString();
-
-        LocalDateTime date = LocalDateTime.now();
-
-        Transaction transaction = new Transaction();
-        transaction.setTransactionId(result);
-        transaction.setTransactionBody("Prop: " + propId + " has been updated.");
-        transaction.setTransactionDate(date);
         
-        transactionRepository.save(transaction);
+        transactionService.createTransaction(authentication, "Prop: " + propId + " has been updated.");
 
         return ResponseEntity.ok("Prop updated successfully");
     }
