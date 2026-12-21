@@ -59,7 +59,7 @@ export default function Cart() {
 
     fetchAll();
 
-  }, [ids]);
+  }, []);
 
   return (
     <main className = "flex flex-col bg-[#262626] min-h-screen items-center w-full">  
