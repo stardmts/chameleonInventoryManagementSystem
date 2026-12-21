@@ -39,8 +39,6 @@ export default function Cart() {
         .then((data) => setCart(data))
   }, [])
 
-  useEffect(() => {
-
     async function fetchAll() {
       try {
         const results = await Promise.all(
@@ -57,9 +55,7 @@ export default function Cart() {
     
     }
 
-    fetchAll();
-
-  }, []);
+  fetchAll();
 
   return (
     <main className = "flex flex-col bg-[#262626] min-h-screen items-center w-full">  
