@@ -33,29 +33,39 @@ export default function Cart() {
 
   const [costumes, setCostumes] = useState<costume[]>([]);
 
-  useEffect(() => {
-        fetch ("/api/Carts/User", {credentials: 'include'})
-        .then((response) => response.json())
-        .then((data) => setCart(data))
-  }, [])
-
-    async function fetchAll() {
-      try {
-        const results = await Promise.all(
-          ids.map(async (id) => {
-            const res = await fetch(`/api/Costumes/${id}`);
-            if (!res.ok) throw new Error(`Failed to fetch ${id}`);
-            return res.json();
-          })
-        );
-        setCostumes(results);
-      } catch (err) {
-        console.log(err);
-      }
+  async function fetchCart() {
     
-    }
+    try {
+      const response = await fetch ("/api/Carts/User", {credentials: 'include'})
+      
+      const data = await response.json();
 
-  fetchAll();
+      setCart(data);
+      
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
+  async function fetchAllCostumes() {
+    try {
+      const results = await Promise.all(
+        ids.map(async (id) => {
+          const res = await fetch(`/api/Costumes/${id}`);
+          if (!res.ok) throw new Error(`Failed to fetch ${id}`);
+          return res.json();
+        })
+      );
+      setCostumes(results);
+    } catch (err) {
+      console.log(err);
+    }
+   
+  }
+
+  fetchCart();
+
+  fetchAllCostumes();
 
   return (
     <main className = "flex flex-col bg-[#262626] min-h-screen items-center w-full">  
