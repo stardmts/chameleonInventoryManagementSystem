@@ -53,21 +53,21 @@ public enum CostumeSize {
     
     SIZE_164CMS("164cm"),
     
-    SIZE_0,
+    SIZE_0("0"),
     
-    SIZE_1,
+    SIZE_1("1"),
 
-    SIZE_2,
+    SIZE_2("2"),
     
     SIZE_2A("2a"),
     
     SIZE_3A("3a"),
     
-    SIZE_3,
+    SIZE_3("3"),
     
-    SIZE_4,
+    SIZE_4("4"),
     
-    SIZE_5,
+    SIZE_5("5"),
     
     ONE_SIZE("One Size");
     
