@@ -87,8 +87,8 @@ export default function NavBar() {
             <img src = "/logos/CHAMELEON_LOGO.svg" className = "h-10 lg:h-25" />
           </a>
         </div>
-        <div className = "hidden lg:block flex flex-col space-y-2 w-full">
-          <a href = '/cart' className = "text-white text-xl font-['Calibri'] font-bold items-right w-full">🛒 CART</a>
+        <div className = "hidden lg:block flex flex-col space-y-2">
+          <a href = '/cart' className = "text-white text-xl font-['Calibri'] font-bold items-right">🛒 CART</a>
           <div className = "hidden lg:block flex flex-col text-xl text-white space-x-5">
             <a href = '/' className = "hover:underline font-['Calibri'] font-bold">HOME</a>
             <a href = '/hireShop' className = "hover:underline font-['Calibri'] font-bold">COSTUMES</a>
