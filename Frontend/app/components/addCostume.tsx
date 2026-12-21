@@ -15,7 +15,7 @@ interface costume {
     locationCode: string;
     lastUpdated: string;
     cost: number;
-    imageUrl: string;
+    imageUrl: string[];
 }
 
 interface Group {
@@ -74,7 +74,7 @@ export default function AddCostume() {
         locationCode: locationCode,
         lastUpdated: null,
         cost: Number(cost),
-        imageUrl: "CHANGE THIS" /* uploadedUrl */
+        imageUrl: [""] /* uploadedUrl */
     }
 
     const groupData: Group = {
