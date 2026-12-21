@@ -87,12 +87,14 @@ export default function NavBar() {
             <img src = "/logos/CHAMELEON_LOGO.svg" className = "h-10 lg:h-25" />
           </a>
         </div>
-        <div className = "hidden lg:block flex flex-row text-sm lg:text-xl text-white space-x-5">
-          <a href = '/' className = "hover:underline font-['Calibri'] font-bold">HOME</a>
-          <a href = '/hireShop' className = "hover:underline font-['Calibri'] font-bold">COSTUMES</a>
-          <a href = '/cart' className = "hover:underline font-['Calibri'] font-bold"> 🛒 CART</a>
-          <a href = '/' className = "hover:underline font-['Calibri'] font-bold">CONTACT</a>
-          <a href = '/' className = "hover:underline font-['Calibri'] font-bold">SIGN OUT</a>
+        <div className = "hidden lg:block flex flex-col space-y-2">
+          <a href = '/cart' className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold text-right w-full">🛒 CART</a>
+          <div className = "hidden lg:block flex flex-col text-sm lg:text-xl text-white space-x-5">
+            <a href = '/' className = "hover:underline font-['Calibri'] font-bold">HOME</a>
+            <a href = '/hireShop' className = "hover:underline font-['Calibri'] font-bold">COSTUMES</a>
+            <a href = '/' className = "hover:underline font-['Calibri'] font-bold">CONTACT</a>
+            <a href = '/' className = "hover:underline font-['Calibri'] font-bold">SIGN OUT</a>
+          </div>
         </div>
         <div className = "flex flex-row block lg:hidden">
             <button onClick = {() => setOpen(!open)} className = "text-white"> 
@@ -135,8 +137,8 @@ export default function NavBar() {
                 <div className = "flex flex-col">
                   <a href = '/' className = "text-white p-1 font-['Calibri'] font-bold">HOME</a>
                   <a href = '/hireShop' className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">COSTUMES</a>
-                  <a href = '/cart' className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold"> 🛒 CART</a>
                   <a href = '/' className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">CONTACT</a>
+                  <a href = '/cart' className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold"> 🛒 CART</a>
                   <a href = '/' className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">SIGN OUT</a>
                 </div>
               </div>
