@@ -18,13 +18,15 @@ interface costume {
     imageUrl: string;
 }
 
-interface group {
+interface Group {
     groupId: string;
     groupName: string;
+    cost: number;
     groupQuantity: number;
-    groupCategory: string[];
-    groupColour: string[];
+    groupCategories: string[];
+    groupColours: string[];
     groupSizes: string[];
+    imageUrl: string[];
 }
 
 
@@ -75,13 +77,15 @@ export default function AddCostume() {
         imageUrl: "CHANGE THIS" /* uploadedUrl */
     }
 
-    const groupData: group = {
+    const groupData: Group = {
         groupId: group,
         groupName: name,
+        cost: Number(cost),
         groupQuantity: Number(quantity),
-        groupCategory: selectedCategories,
-        groupColour: selectedColours,
-        groupSizes: [selectedSize]
+        groupCategories: selectedCategories,
+        groupColours: selectedColours,
+        groupSizes: [selectedSize],
+        imageUrl: ["hello"],
     }
 
     const resetAllGroup = () => {
