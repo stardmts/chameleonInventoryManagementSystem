@@ -142,7 +142,7 @@ export default function productPage() {
 
     return (
         <div className = "bg-[#262626]">
-            <NavBar />
+            <NavBar  />
             <a href = "/hireShop" className = "text-white font-['Calibri'] font-bold px-5">← BACK</a>
             <main className="flex-col w-full bg-[#262626]">
                     {!group ? (

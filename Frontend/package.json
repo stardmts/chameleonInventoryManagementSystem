@@ -17,7 +17,8 @@
     "react": "latest",
     "react-aria-components": "^1.23.0",
     "react-day-picker": "^10.0.3",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "stripe": "^23.4.0"
   },
   "devDependencies": {
     "@types/node": "^26.1.1",

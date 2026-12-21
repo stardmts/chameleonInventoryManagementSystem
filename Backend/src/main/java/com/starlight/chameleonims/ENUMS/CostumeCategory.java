@@ -14,7 +14,7 @@ public enum CostumeCategory {
 
     LYRICAL("Lyrical"),
 
-    UNITARDS_AND_CATSUITS("Lyrical and Catsuits"),
+    UNITARDS_AND_CATSUITS("Unitards and Catsuits"),
 
     SKIRTS("Skirts"),
 

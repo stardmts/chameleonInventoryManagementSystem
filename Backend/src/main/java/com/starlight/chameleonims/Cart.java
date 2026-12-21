@@ -55,7 +55,7 @@ public class Cart {
         return cartItems;
     }
 
-    public void setCardId(Map<String, Integer> cartItems) {
+    public void setCartItems(Map<String, Integer> cartItems) {
         this.cartItems = cartItems;
     }
 

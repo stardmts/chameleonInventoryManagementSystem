@@ -67,7 +67,7 @@ export default function ShopPage() {
         { value: 'BALLET', label: 'Ballet' },
         { value: 'CONTEMPORARY', label: 'Contemporary' },
         { value: 'LYRICAL', label: 'Lyrical' },
-        { value: 'LYRICAL_AND_CATSUITS', label: 'Lyrical and Catsuits'},
+        { value: 'UNITARDS_AND_CATSUITS', label: 'Unitards and Catsuits'},
         { value: 'SKIRTS', label: 'Skirts'},
         { value: 'DRESSES', label: 'Dresses' },
         { value: 'FILM_AND_MUSICALS', label: 'Film & Musicals' },
@@ -109,7 +109,7 @@ export default function ShopPage() {
             setGroups(data);
                 
         } catch (err) {
-            console.error("Search error", err)
+            console.error("Filter error", err)
         }
 
     }
