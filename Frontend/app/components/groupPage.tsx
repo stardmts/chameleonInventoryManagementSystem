@@ -65,7 +65,7 @@ export default function StockPage() {
             <header className = "text-center bg-[#484848] w-full p-0.5 border-b-2 text-white text-sm lg:text-2xl border-white">
                 All stock:
             </header>
-            <div className = "flex flex-row space-x-5 w-full">  
+            <div className = "flex flex-row px-5 w-full">  
                 <input type = "text" onChange = {(e) => searchGroups(e.target.value)} placeholder = "Search the costume catalogue..." className = "text-white text-left bg-[#484848] w-full lg:w-100 p-2 rounded-full border-b-2 border-white"/>
                 <button onClick = {() => {clearAll(), loadGroups()}} className = "text-white bg-[#484848] border-2 border-white rounded-full p-1" > Clear Search </button>
             </div>                  
