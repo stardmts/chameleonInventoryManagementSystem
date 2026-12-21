@@ -7,6 +7,8 @@ import org.hibernate.type.SqlTypes;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -15,6 +17,7 @@ import jakarta.persistence.Table;
 public class Cart {
  
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "cart_id")
     private String cartId;
 
@@ -25,14 +28,10 @@ public class Cart {
     @Column(name = "cart_items", columnDefinition = "jsonb")
     private Map<String, Integer> cartItems;
 
-    @Column(name = "total")
-    private Integer total;
-
-    public Cart(String cartId, String userId, Map<String, Integer> cartItems, Integer total) {
+    public Cart(String cartId, String userId, Map<String, Integer> cartItems) {
         this.cartId = cartId;
         this.userId = userId;
         this.cartItems = cartItems;
-        this.total = total;
     }
 
     public String getCartId() {
@@ -57,14 +56,6 @@ public class Cart {
 
     public void setCartItems(Map<String, Integer> cartItems) {
         this.cartItems = cartItems;
-    }
-
-    public Integer getTotal() {
-        return total;
-    }
-
-    public void setTotal(Integer total) {
-        this.total = total;
     }
 
 }

@@ -45,6 +45,11 @@ interface AvailabilityCheck {
     endDate: string;
 }
 
+interface CartItem {
+    costumeId: string;
+    quantity: number;
+}
+
 export default function productPage() {
 
     const params = useParams();
@@ -112,8 +117,6 @@ export default function productPage() {
             
     }, [group_Id])
 
-    
-
     const checkAvailability = async (startDate: string, endDate: string) => {
 
         const quantityCheck: AvailabilityCheck = { 
@@ -140,6 +143,33 @@ export default function productPage() {
 
     const [selectedImage, setSelectedImage] = useState(0);
 
+    const addToCart = async (costumeId: string, quantity: number) => {
+
+        const payload: CartItem = {
+            costumeId: costumeId,
+            quantity: quantity
+        }
+
+        try {
+
+            const response = await fetch('/api/Carts/addItem', {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(payload)
+            })
+
+            if (!response.ok) {
+                throw new Error("Failed to add item to cart" + response.status + response.body)
+            }
+        
+        } catch (err) {
+            console.log("Failed to add item to cart" + err)
+        }
+
+    }
+
     return (
         <div className = "bg-[#262626]">
             <NavBar  />
@@ -164,7 +194,7 @@ export default function productPage() {
                                     <div className="flex flex-row gap-2 space-x-5 border-2 border-white p-2 text-white rounded-full font-['Calibri'] font-bold">
                                         <label> 
                                             FROM:  
-                                            <input type = "date" value = {dateRange.from} max = {dateRange.to || undefined} onChange = {(e) => setDateRange((prev) => ({ ...prev, from: e.target.value }))}/>
+                                            <input type = "date" value = {dateRange.from} max = {dateRange.to || undefined} onChange = {(e) => {setDateRange((prev) => ({ ...prev, from: e.target.value })), checkAvailability(dateRange.from, dateRange.to)}}/>
                                         </label>
                                         <label>
                                             TO:  
@@ -177,16 +207,10 @@ export default function productPage() {
                                     {!(costumesByDate) && (
                                         <div className = "flex flex-col w-full items-center space-y-3">
                                             {costumes?.map((costume) => (
-                                                <div key = {costume.costumeId} className = "flex flex-row w-[80%] space-x-5 justify-between border-l-2 border-t-2 border-b-2 border-white rounded-full">
+                                                <div key = {costume.costumeId} className = "flex flex-row w-[80%] space-x-5 justify-between border-l-2 border-t-2 border-r-2 border-b-2 border-white rounded-full">
                                                     <div className = "flex flex-row space-x-5 items-center">
                                                         <div className = "bg-[#323232] rounded-full border-r-2 border-white items-center p-2"> {costume.size} </div>
                                                         <h1 className = "font-['Calibri'] font-bold"> TOTAL QUANTITY: {costume.quantity} | CHOOSE YOUR DATES TO SEE AVAILABLE QUANTITY</h1>
-                                                    </div>
-                                                    <div className = "flex flex-row">
-                                                        <div className = "flex flex-col space-y-0">
-                                                            <input type = "number" min = "1" max = {costume.quantity} value = {quantities[costume.costumeId] ?? ""} onChange = {(e) => updateQuantity(costume.costumeId, Number(e.target.value))} placeholder = "0" className = "bg-[#484848] lg:w-50 p-2 border-l-2 border-white"/>
-                                                        </div> 
-                                                        <button className = "shrink-0 whitespace-nowrap text-sm text-white bg-[#323232] border-l-2 border-r-2 border-white rounded-r-full px-2 font-['Calibri'] font-bold">ADD TO CART</button>
                                                     </div>
                                                 </div>
                                             ))}
@@ -204,7 +228,7 @@ export default function productPage() {
                                                         <div className = "flex flex-col space-y-0">
                                                             <input type = "number" min = "1" max = {costume.quantity} value = {quantities[costume.costumeId] ?? ""} onChange = {(e) => updateQuantity(costume.costumeId, Number(e.target.value))} placeholder = "0" className = "bg-[#484848] lg:w-50 p-2 border-l-2 border-white"/>
                                                         </div> 
-                                                        <button className = "shrink-0 whitespace-nowrap text-sm text-white bg-[#323232] border-l-2 border-r-2 border-white rounded-r-full px-2 font-['Calibri'] font-bold">ADD TO CART</button>
+                                                        <button onClick = {() => {}} className = "shrink-0 whitespace-nowrap text-sm text-white bg-[#323232] border-l-2 border-r-2 border-white rounded-r-full px-2 font-['Calibri'] font-bold">ADD TO CART</button>
                                                     </div>
                                                 </div>
                                             ))}

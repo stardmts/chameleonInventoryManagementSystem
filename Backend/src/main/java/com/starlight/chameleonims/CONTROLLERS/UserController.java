@@ -2,6 +2,7 @@ package com.starlight.chameleonims.CONTROLLERS;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.stream.Collectors;
 
@@ -16,9 +17,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.starlight.chameleonims.Cart;
 import com.starlight.chameleonims.DTOS.PasswordReset;
 import com.starlight.chameleonims.DTOS.UserDTO;
 import com.starlight.chameleonims.ENUMS.UserRole;
+import com.starlight.chameleonims.REPOSITORIES.CartRepository;
 import com.starlight.chameleonims.REPOSITORIES.TransactionRepository;
 import com.starlight.chameleonims.REPOSITORIES.UserRepository;
 import com.starlight.chameleonims.SERVICES.AuthService;
@@ -29,16 +32,19 @@ import com.starlight.chameleonims.User;
 @RequestMapping("/api/Users")
 public class UserController {
 
+    private final CartRepository cartRepository;
+
     private final TransactionRepository transactionRepository;
     
     private final UserRepository userRepository;
 
     private final AuthService authService;
 
-    public UserController(TransactionRepository transactionRepository, UserRepository userRepository, AuthService authService) {
+    public UserController(TransactionRepository transactionRepository, UserRepository userRepository, AuthService authService, CartRepository cartRepository) {
         this.transactionRepository = transactionRepository;
         this.userRepository = userRepository;
         this.authService = authService;
+        this.cartRepository = cartRepository;
     }
 
     @GetMapping
@@ -93,7 +99,6 @@ public class UserController {
     @PostMapping("/AddUser")
     public User createUser(@RequestBody User user) 
     {
-
         String hashedPassword = authService.hashPassword(user.getPasswordHash());
 
         user.setPasswordHash(hashedPassword);
@@ -118,6 +123,10 @@ public class UserController {
         transaction.setTransactionId(result);
         transaction.setTransactionBody("User: " + user.getUserId() + " has been created.");
         transaction.setTransactionDate(date);
+
+        Cart cart = new Cart(null, user.getUserId(), Map.of());
+
+        cartRepository.save(cart);
         
         transactionRepository.save(transaction);
 

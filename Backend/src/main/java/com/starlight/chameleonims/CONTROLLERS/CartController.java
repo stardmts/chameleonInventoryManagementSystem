@@ -9,7 +9,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -21,7 +20,6 @@ import com.starlight.chameleonims.REPOSITORIES.CartRepository;
 import com.starlight.chameleonims.REPOSITORIES.CostumeRepository;
 import com.starlight.chameleonims.REPOSITORIES.UserRepository;
 import com.starlight.chameleonims.User;
-
 import com.stripe.StripeClient;
 import com.stripe.exception.StripeException;
 import com.stripe.model.checkout.Session;
@@ -29,7 +27,7 @@ import com.stripe.param.checkout.SessionCreateParams;
 
 
 @RestController
-@RequestMapping("/api/Costumes")
+@RequestMapping("/api/Carts")
 public class CartController {
     
     private final CartRepository cartRepository;
@@ -47,8 +45,16 @@ public class CartController {
         this.stripeClient = new StripeClient(stripeKey);
     }
 
-    @GetMapping("/User/{userId}")
-    public Cart getCartByUserId(@PathVariable String userId) {
+    @GetMapping("/User")
+    public Cart getCartByUserId(Authentication authentication) {
+
+        String userEmail = authentication.getName();
+
+        User user = userRepository.findByUserEmail(userEmail).orElse(null);
+
+        if (user == null) return null;
+
+        String userId = user.getUserId();
 
         return cartRepository.findByUserId(userId);
 
