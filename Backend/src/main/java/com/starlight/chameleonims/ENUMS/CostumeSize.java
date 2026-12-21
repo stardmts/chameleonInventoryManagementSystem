@@ -1,5 +1,8 @@
 package com.starlight.chameleonims.ENUMS;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+
+@JsonFormat(shape = JsonFormat.Shape.OBJECT)
 public enum CostumeSize {
     
     XSC,
@@ -80,6 +83,10 @@ public enum CostumeSize {
 
     public String getDisplayLabel() {
         return this.displayLabel;
+    }
+
+    public String getName() {
+        return this.name();
     }
 
 }

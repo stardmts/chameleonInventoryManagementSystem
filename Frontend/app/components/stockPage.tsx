@@ -11,7 +11,7 @@ interface Costume {
     group: string;
     category: string[];
     colour: string[];
-    size: string;
+    size: CostumeSizeOption;
     quantity: number;
     inStock: number;
     locationCode: string;
@@ -40,6 +40,11 @@ interface Tool {
     ownedBy: string;
     category: string;
     imageURL: string;
+}
+
+interface CostumeSizeOption {
+    name: string;
+    displayLabel: string;
 }
 
 export default function StockPage() {
@@ -135,7 +140,7 @@ export default function StockPage() {
                     </div>
                 </div>
                 <ul className = "flex flex-col items-center space-y-2 overflow-y-auto h-auto lg:min-h-screen w-full text-white rounded px-5 py-5">
-                    {costumes.map((costume) => (<CostumeCard key = {costume.costumeId} costumeId = {costume.costumeId} name = {costume.name} group = {costume.group} category = {costume.category} colour = {costume.colour} size = {costume.size} quantity = {costume.quantity} locationCode = {costume.locationCode} lastUpdated = {costume.lastUpdated} inStock = {costume.inStock} cost = {costume.cost} imageUrls = {costume.imageUrls}/>))}
+                    {costumes.map((costume) => (<CostumeCard key = {costume.costumeId} costumeId = {costume.costumeId} name = {costume.name} group = {costume.group} category = {costume.category} colour = {costume.colour} size = {costume.size?.name} quantity = {costume.quantity} locationCode = {costume.locationCode} lastUpdated = {costume.lastUpdated} inStock = {costume.inStock} cost = {costume.cost} imageUrls = {costume.imageUrls}/>))}
                     {props.map((prop) => (<PropCard key = {prop.propId} propId = {prop.propId} name = {prop.name} variant = {prop.variant} quantity = {prop.quantity} locationCode = {prop.locationCode} cost = {prop.cost} imageURL = {prop.imageURL} />))}
                     {tools.map((tool) => (<ToolCard key = {tool.toolId} toolId = {tool.toolId} name = {tool.name} quantity = {tool.quantity} location = {tool.location} condition = {tool.condition} assignedTo = {tool.assignedTo} ownedBy = {tool.ownedBy} category = {tool.category} imageURL = {tool.imageURL} />))}
                 </ul>

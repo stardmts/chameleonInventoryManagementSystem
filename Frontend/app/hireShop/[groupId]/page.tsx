@@ -14,7 +14,7 @@ interface Group {
     groupQuantity: number;
     groupCategories: string[];
     groupColours: string[];
-    groupSizes: string[];
+    groupSizes: CostumeSizeOption[];
     imageUrl: string[];
 }
 
@@ -24,7 +24,7 @@ interface costume {
     group: string;
     category: string[];
     colour: string[];
-    size: string;
+    size: CostumeSizeOption;
     quantity: number;
     inStock: number;
     locationCode: string;
@@ -33,9 +33,14 @@ interface costume {
     imageUrls: string[];
 }
 
+interface CostumeSizeOption {
+    name: string;
+    displayLabel: string;
+}
+
 interface CostumeAvailability {
     costumeId: string;
-    size: string;
+    size: CostumeSizeOption;
     quantity: number;
 }
 
@@ -210,7 +215,7 @@ export default function productPage() {
                                             {costumes?.map((costume) => (
                                                 <div key = {costume.costumeId} className = "flex flex-row w-[80%] space-x-5 justify-between border-l-2 border-t-2 border-r-2 border-b-2 border-white rounded-full">
                                                     <div className = "flex flex-row space-x-5 items-center">
-                                                        <div className = "bg-[#323232] rounded-full border-r-2 border-white items-center p-2"> {costume.size} </div>
+                                                        <div className = "bg-[#323232] rounded-full border-r-2 border-white items-center p-2"> {costume.size?.displayLabel} </div>
                                                         <h1 className = "font-['Calibri'] font-bold"> TOTAL QUANTITY: {costume.quantity} | CHOOSE YOUR DATES TO SEE AVAILABLE QUANTITY</h1>
                                                     </div>
                                                 </div>
@@ -222,7 +227,7 @@ export default function productPage() {
                                             {costumesByDate?.map((costume) => (
                                                 <div key = {costume.costumeId} className = "flex flex-row w-[80%] space-x-5 justify-between border-l-2 border-t-2 border-b-2 border-white rounded-full">
                                                     <div className = "flex flex-row space-x-5 items-center">
-                                                        <div className = "bg-[#323232] rounded-full border-r-2 border-white items-center p-2"> {costume.size} </div>
+                                                        <div className = "bg-[#323232] rounded-full border-r-2 border-white items-center p-2"> {costume.size?.displayLabel} </div>
                                                         <h1 className = "font-['Calibri'] font-bold"> QUANTITY AVAILABLE: {costume.quantity} </h1>
                                                     </div>
                                                     <div className = "flex flex-row">
