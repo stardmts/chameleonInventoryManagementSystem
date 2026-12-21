@@ -136,7 +136,6 @@ export default function AddCostume() {
     };
 
     const categoryOptions = [
-        { value: 'ALL', label: 'All'},
         { value: 'COMMERCIAL', label: 'Commercial' },
         { value: 'JAZZ_AND_TAP', label: 'Jazz and Tap' },
         { value: 'TUTUS', label: 'Tutus' },
