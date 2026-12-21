@@ -27,45 +27,33 @@ export default function Cart() {
 
   const [cart, setCart] = useState<Cart | null>(null);
 
-  const items = cart?.cartItems ? Object.entries(cart.cartItems) : [];
-
-  const ids = cart?.cartItems ? Object.keys(cart.cartItems) : [];
-
   const [costumes, setCostumes] = useState<costume[]>([]);
 
-  async function fetchCart() {
-    
-    try {
-      const response = await fetch ("/api/Carts/User", {credentials: 'include'})
-      
-      const data = await response.json();
+  useEffect(() => {
+    async function loadCart() {
+      try {
+        const response = await fetch("/api/Carts/User", { credentials: "include" });
+        if (!response.ok) throw new Error(`Failed to fetch cart: ${response.status}`);
+        const data: Cart = await response.json();
+        setCart(data);
 
-      setCart(data);
-      
-    } catch (err) {
-      console.log(err)
+        const results = await Promise.all(
+          Object.keys(data.cartItems ?? {}).map(async (id) => {
+            const res = await fetch(`/api/Costumes/${id}`, { credentials: "include" });
+            if (!res.ok) throw new Error(`Failed to fetch ${id}`);
+            return res.json();
+          })
+        );
+        setCostumes(results);
+      } catch (err) {
+        console.log(err);
+      }
     }
-  }
 
-  async function fetchAllCostumes() {
-    try {
-      const results = await Promise.all(
-        ids.map(async (id) => {
-          const res = await fetch(`/api/Costumes/${id}`);
-          if (!res.ok) throw new Error(`Failed to fetch ${id}`);
-          return res.json();
-        })
-      );
-      setCostumes(results);
-    } catch (err) {
-      console.log(err);
-    }
-   
-  }
+    loadCart();
+  }, []);
 
-  fetchCart();
-
-  fetchAllCostumes();
+  const items = Object.entries(cart?.cartItems ?? {});
 
   return (
     <main className = "flex flex-col bg-[#262626] min-h-screen items-center w-full">  
