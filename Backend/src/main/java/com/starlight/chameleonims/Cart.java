@@ -28,6 +28,8 @@ public class Cart {
     @Column(name = "cart_items", columnDefinition = "jsonb")
     private Map<String, Integer> cartItems;
 
+    public Cart () {}
+
     public Cart(String cartId, String userId, Map<String, Integer> cartItems) {
         this.cartId = cartId;
         this.userId = userId;
