@@ -100,7 +100,7 @@ public class LoanController {
         Order order = orderRepository.findById(loan.getOrderId()).orElse(null);
 
         if (order != null) {
-            if (!(loan.getStatus().equals(LoanStatus.PICKED))) {
+            if (loan.getStatus().equals(LoanStatus.TO_BE_PICKED) || loan.getStatus().equals(LoanStatus.NOT_STARTED)) {
                 order.setStatus(OrderStatus.PICKING_IN_PROGRESS);
             }
         }
