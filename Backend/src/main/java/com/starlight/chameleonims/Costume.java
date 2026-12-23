@@ -3,6 +3,7 @@ package com.starlight.chameleonims;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.starlight.chameleonims.ENUMS.CostumeCategory;
 import com.starlight.chameleonims.ENUMS.CostumeColour;
 import com.starlight.chameleonims.ENUMS.CostumeSize;
@@ -53,6 +54,7 @@ public class Costume {
     @Column(name = "last_updated")
     private LocalDateTime lastUpdated;
 
+    @JsonFormat(shape = JsonFormat.Shape.STRING)
     @Column(name = "cost")
     private BigDecimal cost;
 
