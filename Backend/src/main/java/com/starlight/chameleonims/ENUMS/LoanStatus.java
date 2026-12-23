@@ -8,7 +8,9 @@ public enum LoanStatus{
 
     PICKED,
 
-    OUT_FOR_HIRE,
+    IN_TRANSIT,
+
+    OUT_ON_HIRE,
 
     READY_TO_RETURN,
 

@@ -82,7 +82,6 @@ public class PropController {
 
         propRepository.save(toUpdate);
 
-        
         transactionService.createTransaction(authentication, "Prop: " + propId + " has been updated.");
 
         return ResponseEntity.ok("Prop updated successfully");

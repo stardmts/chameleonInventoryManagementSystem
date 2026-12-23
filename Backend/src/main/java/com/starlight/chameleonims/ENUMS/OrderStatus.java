@@ -8,9 +8,9 @@ public enum OrderStatus {
 
     PICKING_IN_PROGRESS,
 
-    PICKED,
+    READY_FOR_HIRE,
 
-    READY_FOR_COLLECTION,
+    IN_TRANSIT,
 
     OUT_ON_HIRE,
 

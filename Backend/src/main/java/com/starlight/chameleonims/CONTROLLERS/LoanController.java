@@ -97,6 +97,14 @@ public class LoanController {
             costumeRepository.save(costume);
         }
 
+        Order order = orderRepository.findById(loan.getOrderId()).orElse(null);
+
+        if (order != null) {
+            if (!(loan.getStatus().equals(LoanStatus.PICKED))) {
+                order.setStatus(OrderStatus.PICKING_IN_PROGRESS);
+            }
+        }
+
         return loanRepository.save(loan);
     }
 
@@ -148,6 +156,8 @@ public class LoanController {
 
         }
 
+        loanRepository.save(toUpdate);
+
         List<Loan> loans = loanRepository.findByOrderId(toUpdate.getOrderId());
 
         if (loans.isEmpty()) {
@@ -160,18 +170,17 @@ public class LoanController {
 
         if (order != null ) {
             if (pickedCount == loans.size()) {
-                order.setStatus(OrderStatus.PICKED);
+                order.setStatus(OrderStatus.READY_FOR_HIRE);
                 orderRepository.save(order);
-                //also send update to WordPress
             }
             else if (pickedCount > 0) {
                 order.setStatus(OrderStatus.PICKING_IN_PROGRESS);
                 orderRepository.save(order);
-                //also send update to WordPress
+            }
+            else if (pickedCount == 0) {
+                order.setStatus(OrderStatus.TO_BE_PICKED);
             }
         }
-
-        loanRepository.save(toUpdate);
 
         return ResponseEntity.ok("Loan updated successfully");
     }
