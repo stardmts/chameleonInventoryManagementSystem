@@ -60,7 +60,7 @@ export default function productPage() {
 
     const params = useParams();
 
-    const group_Id = params.groupId as string;
+    const group_id = params.groupId as string;
 
     const [group, setGroup] = useState<Group | null>(null);
 
@@ -95,9 +95,9 @@ export default function productPage() {
 
     useEffect(() => {
 
-        if (!group_Id) return;
+        if (!group_id) return;
 
-        fetch(`/api/Groups/${group_Id}`)
+        fetch(`/api/Groups/${group_id}`)
             .then((response) => {
                 if (!response.ok) throw new Error("Group not found")
                 return response.json();
@@ -109,7 +109,7 @@ export default function productPage() {
                 console.error(err);
             });
 
-        fetch(`/api/Costumes/Group/${group_Id}`)
+        fetch(`/api/Costumes/Group/${group_id}`)
             .then((response) => {
                 if (!response.ok) throw new Error("Costumes not found")
                 return response.json();
@@ -121,12 +121,12 @@ export default function productPage() {
                 console.error(err);
             });
             
-    }, [group_Id])
+    }, [group_id])
 
     const checkAvailability = async (startDate: string, endDate: string) => {
 
         const quantityCheck: AvailabilityCheck = { 
-            groupId: group_Id,
+            groupId: group_id,
             startDate: startDate,
             endDate: endDate
         }
@@ -244,9 +244,12 @@ export default function productPage() {
                                         </div>
                                     )}
                                 </div>
-                                <button onClick = {() => setSizeGuideOpen(!sizeGuideOpen)} className = "flex flex-row items-right font-['Calibri'] font-bold hover:underline">
-                                    SIZE GUIDE 📏
-                                </button>
+                                <div className = "flex flex-row justify-between">
+                                    <h1 className = "font-['Calibri'] font-bold">PRODUCT CODE: {group_id}</h1>
+                                    <button onClick = {() => setSizeGuideOpen(!sizeGuideOpen)} className = "font-['Calibri'] font-bold hover:underline">
+                                        SIZE GUIDE 📏
+                                    </button>
+                                </div>
                                 {(sizeGuideOpen) && (
                                     <div className = "absolute flex flex-col z-50 bottom-[50%] left-[25%] bg-[#262626] w-[50%]">
                                         <div className = "relative flex flex-col">
