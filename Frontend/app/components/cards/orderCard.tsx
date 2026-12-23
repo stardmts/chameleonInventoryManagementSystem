@@ -85,7 +85,7 @@ export default function orderCard({orderId, userEmailAddress, startDate, endDate
             }
 
             const response = await fetch(`/api/Orders/Update/${orderId}`, {
-                method: 'DELETE',
+                method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',
                 },

@@ -169,9 +169,9 @@ export default function loanCard({loanId, orderId, startDate, endDate, costumeId
                         <header className = "text-white text-sm lg:text-xl"> Update the Loan Status </header>
                         <select value={selectedStatus} onChange={(e) => (setSelectedStatus(e.target.value))} className="bg-[#484848] border-b-2 border-white rounded-full text-left p-1 lg:p-2.5">
                             <option value="LAUNDRY"> Laundry </option>
-                            <option value="RETURNED"> Returned </option>
                             <option value="REPAIR"> Repair </option>
                             <option value="MISSING"> Missing </option>
+                            <option value="RETURNED"> Returned </option>
                         </select>
                         <header className = "text-white text-sm lg:text-xl"> Choose the update quantity </header>
                         <input type = "number" min = "1" max = {quantity} value = {returnQuantity} onChange = {(e) => setReturnQuantity(Number(e.target.value))} placeholder = "Enter the quantity..." className = "bg-[#484848] w-full p-2 rounded-full border-b-2 border-white"/>
