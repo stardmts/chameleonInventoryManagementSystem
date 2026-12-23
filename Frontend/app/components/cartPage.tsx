@@ -58,9 +58,9 @@ export default function Cart() {
   return (
     <main className = "flex flex-col bg-[#262626] min-h-screen items-center w-full">  
         <h1 className = "text-white text-[3rem] font-['Calibri'] font-bold text-left w-[80%]">MY CART</h1>
-        <div className = "flex flex-col space-y-2 w-[80%] border-2 border-[#484848]">
+        <div className = "flex flex-col space-y-2 w-[80%] border-2 border-[#484848] rounded-xl">
             {items.map(([itemId, quantity]) => (
-            <div className = "border-2 border-[#323232] text-white"> 
+            <div className = "border-2 border-[#323232] text-white p-2"> 
                 <div className = "flex flex-row space-x-5">
                     <img src = {costumes.find((costume) => costume.costumeId === itemId)?.imageUrls?.[0]} className = "w-[15%] h-[20%] rounded-xl"/>
                     <div className = "flex flex-col w-full">
