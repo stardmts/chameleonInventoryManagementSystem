@@ -58,12 +58,12 @@ export default function OrdersPage() {
           <header className = "text-center bg-[#484848] w-full p-0.5 border-b-2 text-white text-sm lg:text-2xl border-white">
             All Orders:
           </header>
-          <div className = "flex flex-row space-x-2 w-full">
-            <div className = "flex flex-row space-x-5 w-full px-5">  
+          <div className = "flex flex-row space-x-2 w-full justify-between">
+            <div className = "flex flex-row space-x-5 px-5">  
               <input type = "text" onChange = {(e) => search(e.target.value)} placeholder = "Search the orders..." className = "text-white text-left bg-[#484848] w-full lg:w-100 p-2 rounded-full border-b-2 border-white"/>
               <button onClick = {() => {setOrders([]), loadOrders()}} className = "text-white bg-[#484848] border-2 border-white rounded-full p-1 font-['Calibri'] font-bold"> Clear Search </button>
             </div> 
-            <div className = "flex flex-row w-full text-sm text-white space-x-2 justify-center">
+            <div className = "flex flex-rowtext-sm text-white space-x-2 justify-center">
               <button className = "bg-[#484848] border-2 border-[#6dabe3] p-1 rounded-full transition-colors touch-manipulation active:bg-[#6dabe3] [@media(hover:hover)]:hover:bg-[#6dabe3] font-['Calibri'] font-bold"> Completed </button> {/*Filter to only costumes*/}
               <button className = "bg-[#484848] border-2 border-[#ff1200] p-1 rounded-full transition-colors touch-manipulation active:bg-[#ff1200] [@media(hover:hover)]:hover:bg-[#ff1200] font-['Calibri'] font-bold"> In progress </button> {/*Filter to only props*/}
               <button className = "bg-[#484848] border-2 border-[#e97187] p-1 rounded-full transition-colors touch-manipulation active:bg-[#e97187] [@media(hover:hover)]:hover:bg-[#e97187] font-['Calibri'] font-bold"> Not started </button> {/*Filter to only tools*/}
