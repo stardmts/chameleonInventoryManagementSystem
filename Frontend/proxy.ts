@@ -2,7 +2,7 @@ import { jwtVerify } from 'jose';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-const secret = new TextEncoder().encode(process.env.JWT_SECRET);
+const secret =  Uint8Array.from(atob(process.env.JWT_SECRET!), (c) => c.charCodeAt(0));
 
 export async function proxy(request: NextRequest) {
 
