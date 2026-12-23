@@ -139,7 +139,7 @@ export default function NavBar() {
                   <a href = '/hireShop' className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">COSTUMES</a>
                   <a href = '/' className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">CONTACT</a>
                   <a href = '/cart' className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold"> 🛒 CART</a>
-                  <button onClick = {() => {localStorage.removeItem('AUTH_TOKEN'), router.push('/')}} className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">SIGN OUT</button>
+                  <button onClick = {() => {document.cookie = "AUTH_TOKEN=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;"; router.push('/')}} className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">SIGN OUT</button>
                 </div>
               </div>
             )}
