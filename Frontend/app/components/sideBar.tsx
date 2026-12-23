@@ -14,14 +14,14 @@ export default function SideBar() {
         <div>
           <div className = "hidden lg:flex flex-col justify-between bg-[#111111] w-45 border-r-2 border-white h-full">
             <div className = "flex flex-col">
-              <button onClick = {() => router.push('/dashboard')} className = "w-full h-10 py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf]">DASHBOARD</button>
-              <button onClick = {() => router.push('/stockPage')} className = "w-full h-10 py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf]">ALL INDIVIDUAL STOCK</button>
-              <button onClick = {() => router.push('/qrScanner')} className = "w-full h-10 py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf]">QR CODE SCANNER</button>
-              <button onClick = {() => router.push('/orders')} className = "w-full h-10 py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf]">ORDERS</button>
-              <button onClick = {() => router.push('/transactions')} className = "w-full h-10 py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf]">TRANSACTION LOG</button>
-              <button onClick = {() => router.push('/addStock')} className = "w-full h-10 py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf]">ADD STOCK</button>
-              <button onClick = {() => router.push('/users')} className = "w-full h-10 py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf]">USERS</button>
-              <button onClick = {() => {router.push('/settings')}} className = "w-full h-10 py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf]">SETTINGS</button>
+              <button onClick = {() => router.push('/dashboard')} className = "w-full py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf] font-['Calibri'] font-bold">DASHBOARD</button>
+              <button onClick = {() => router.push('/stockPage')} className = "w-full py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf] font-['Calibri'] font-bold">ALL INDIVIDUAL STOCK</button>
+              <button onClick = {() => router.push('/qrScanner')} className = "w-full py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf] font-['Calibri'] font-bold">QR CODE SCANNER</button>
+              <button onClick = {() => router.push('/orders')} className = "w-full py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf] font-['Calibri'] font-bold">ORDERS</button>
+              <button onClick = {() => router.push('/transactions')} className = "w-full py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf] font-['Calibri'] font-bold">TRANSACTION LOG</button>
+              <button onClick = {() => router.push('/addStock')} className = "w-full py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf] font-['Calibri'] font-bold">ADD STOCK</button>
+              <button onClick = {() => router.push('/users')} className = "w-full py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf] font-['Calibri'] font-bold">USERS</button>
+              <button onClick = {() => {router.push('/settings')}} className = "w-full py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf] font-['Calibri'] font-bold">SETTINGS</button>
             </div>
           </div>
           <div className = "flex flex-col items-center w-full lg:flex-row lg:justify-around">
@@ -65,14 +65,14 @@ export default function SideBar() {
                     </svg>
                   </button>
                   <div className = "flex flex-col">
-                    <button onClick = {() => {router.push('/homePage')}} className = "text-white p-1">DASHBOARD</button>
-                    <button onClick = {() => router.push('/stockPage')} className = "w-full h-10 py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf]">ALL INDIVIDUAL STOCK</button>
-                    <button onClick = {() => {router.push('/qrScanner'); setOpen(!open)}} className = "text-white p-1 border-t-2 border-[#484848]">QR SCANNER</button>
-                    <button onClick = {() => {router.push('/orders')}} className = "text-white p-1 border-t-2 border-[#484848]">ORDERS</button>
-                    <button onClick = {() => {router.push('/transactions'); setOpen(!open)}} className = "text-white p-1 border-t-2 border-[#484848]">TRANSACTION LOG</button>
-                    <button onClick = {() => {router.push('/addStock')}} className = "text-white p-1 border-t-2 border-[#484848]">ADD STOCK</button>
-                    <button onClick = {() => {router.push('/users')}} className = "text-white p-1 border-t-2 border-[#484848]">USERS</button>
-                    <button onClick = {() => {router.push('/settings')}} className = "text-white p-1 border-t-2 border-[#484848]">SETTINGS</button>
+                    <button onClick = {() => {router.push('/homePage')}} className = "text-white p-1 font-['Calibri'] font-bold">DASHBOARD</button>
+                    <button onClick = {() => router.push('/stockPage')} className = "w-full py-1 border-b-2 border-white text-white hover:bg-[#bfbfbf] font-['Calibri'] font-bold">ALL INDIVIDUAL STOCK</button>
+                    <button onClick = {() => {router.push('/qrScanner'); setOpen(!open)}} className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">QR SCANNER</button>
+                    <button onClick = {() => {router.push('/orders')}} className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">ORDERS</button>
+                    <button onClick = {() => {router.push('/transactions'); setOpen(!open)}} className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">TRANSACTION LOG</button>
+                    <button onClick = {() => {router.push('/addStock')}} className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">ADD STOCK</button>
+                    <button onClick = {() => {router.push('/users')}} className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">USERS</button>
+                    <button onClick = {() => {router.push('/settings')}} className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">SETTINGS</button>
                   </div>
                 </div>
               )}
