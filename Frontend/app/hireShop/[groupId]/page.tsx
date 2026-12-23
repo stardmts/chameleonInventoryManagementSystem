@@ -180,22 +180,24 @@ export default function productPage() {
         <div className = "bg-[#262626]">
             <NavBar  />
             <a href = "/hireShop" className = "text-white font-['Calibri'] font-bold px-5">← BACK</a>
-            <main className="flex-col w-full bg-[#262626]">
+            <main className="flex-col w-full bg-[#262626] min-h-screen">
                     {!group ? (
                         <div className="flex-col w-full bg-[#262626] min-h-screen">
                             <Link href="/hireShop" className="underline font-['Calibri'] font-bold">← (UNEXPECTED ERROR) BACK TO THE HIRE SHOP</Link>
                         </div>
                     ) : (
                         <div className = "relative flex flex-row space-x-10 items-center w-full px-10 py-5">
-                            <div className = "flex flex-col w-[40%] space-y-2">
-                                <img src = {group.imageUrl[selectedImage]} className = "rounded-[30]"/>
-                                {/* {group.imageUrl.map((image, index) => (
-                                    <button key = {`${image}-${index}`} onClick = {() => setSelectedImage(index)} className={`rounded border-2 transition ${selectedImage === index ? "border-grey scale-103 opacity-100" : "border-transparent opacity-60 hover:opacity-100"}`}>
-                                        <img src = {image} className = "w-[25%] rounded-[30]"/>
-                                    </button>
-                                ))} */}
+                            <div className = "flex flex-row w-[40%] space-x-2">
+                                <img src = {group.imageUrl[selectedImage]} className = "w-[75%] rounded-[30]"/>
+                                <div className = "flex flex-col space-y-2 w-full">
+                                    {group.imageUrl.map((image, index) => (
+                                        <button key = {`${image}-${index}`} onClick = {() => setSelectedImage(index)} className={`rounded-[30] border-2 transition ${selectedImage === index ? "border-grey scale-103 opacity-100" : "border-transparent opacity-60 hover:opacity-100"}`}>
+                                            <img src = {image} className = "rounded-[30]"/>
+                                        </button>
+                                    ))}
+                                </div>
                             </div>
-                            <div className = "flex flex-col bg-[#484848] rounded-[30] w-full text-white space-y-10 items-center py-5">
+                            <div className = "flex flex-col bg-[#484848] rounded-[30] w-[60%] text-white space-y-10 items-center py-5">
                                 <div className = "flex flex-row w-[80%] justify-between">
                                     <div className="flex flex-row gap-2 space-x-5 border-2 border-white p-2 text-white rounded-full font-['Calibri'] font-bold">
                                         <label> 
