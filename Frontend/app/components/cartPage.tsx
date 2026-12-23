@@ -24,6 +24,11 @@ interface costume {
     imageUrls: string[];
 }
 
+interface CartItem {
+  costumeId: string;
+  quantity: number;
+}
+
 export default function Cart() {
 
   const [cart, setCart] = useState<Cart | null>(null);
@@ -62,45 +67,63 @@ export default function Cart() {
     setQuantities((prev) => ({ ...prev, [costumeId]: value }));
   };
 
-  const updateItem = async (search: string) => {
-        try {
-                
-            if (search == "") {
-                return;
-            }
-    
-            const response = await fetch(`/api/Groups/Search/${search}`, {credentials: 'include'})
-    
-            if(!response.ok) {
-                throw new Error('Http error' + response.status)
-            }
-    
-            const data = await response.json();
-                
-        } catch (err) {
-            console.error("Search error", err)
-        }
-    };
+  const updateItem = async (costumeId: string, quantity: number) => {
+    try {
 
-  const removeItem = async (search: string) => {
-        try {
-                
-            if (search == "") {
-                return;
-            }
+      const payload: CartItem = {
+        costumeId: costumeId,
+        quantity: quantity,
+      }
     
-            const response = await fetch(`/api/Groups/Search/${search}`, {credentials: 'include'})
+      const response = await fetch(`/api/Carts/updateItem`, {
+        method: 'PATCH',
+        headers: {
+        'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+        body: JSON.stringify(payload),
+        })
     
-            if(!response.ok) {
-                throw new Error('Http error' + response.status)
-            }
-    
-            const data = await response.json();
-                
-        } catch (err) {
-            console.error("Search error", err)
+        if(!response.ok) {
+          throw new Error('Http error' + response.status)
         }
-    };
+    
+        const data = await response.json();
+               
+      } catch (err) {
+        console.error("Cart update error", err)
+      }
+
+  };
+
+  const removeItem = async (costumeId: string, quantity: number) => {
+    try {
+
+      const payload: CartItem = {
+        costumeId: costumeId,
+        quantity: quantity,
+      }
+    
+      const response = await fetch(`/api/Carts/removeItem`, {
+        method: 'PATCH',
+        headers: {
+        'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+        body: JSON.stringify(payload),
+        })
+    
+        if(!response.ok) {
+          throw new Error('Http error' + response.status)
+        }
+    
+        const data = await response.json();
+               
+      } catch (err) {
+        console.error("Cart update error", err)
+      }
+      
+  };
 
   return (
     <main className = "relative flex flex-col bg-[#262626] min-h-screen items-center w-full">  
@@ -118,9 +141,9 @@ export default function Cart() {
                         <div className = "flex flex-row space-x-5 p-2 justify-between">
                           <div className = "flex flex-row space-x-2">
                             <input type = "number" min = "1" max = {quantity} value = {quantities[costumes.find((costume) => costume.costumeId === itemId)?.costumeId] ?? ""} onChange = {(e) => updateQuantity(costumes.find((costume) => costume.costumeId === itemId)?.costumeId, Number(e.target.value))} placeholder = {String(quantity)} className = "bg-[#484848] lg:w-25 border-2 border-white rounded-full"/>
-                            <button onClick = {() => {updateItem("update")}} className = "text-white bg-[#484848] border-2 border-white rounded-full p-1 font-['Calibri'] font-bold">UPDATE</button>
+                            <button onClick = {() => {updateItem(itemId, quantity), window.location.reload()}} className = "text-white bg-[#484848] border-2 border-white rounded-full p-1 font-['Calibri'] font-bold">UPDATE</button>
                           </div>
-                          <button onClick = {() => {removeItem("")}}>
+                          <button onClick = {() => {removeItem(itemId, quantity), window.location.reload()}}>
                             <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                               <path d="M3 6h18"/>
                               <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
