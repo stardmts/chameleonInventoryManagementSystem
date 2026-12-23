@@ -169,7 +169,7 @@ export default function Cart() {
                       </div>
                   </div>
                 </div> )})) : (
-                <h1 className = "text-white text-[3rem] font-['Calibri'] font-bold text-left w-[80%]">YOUR CART IS EMPTY</h1>
+                <h1 className = "text-white text-[3rem] font-['Calibri'] font-bold text-left w-full items-center">YOUR CART IS EMPTY</h1>
               )}
         </div>
         <h1 className = "text-white text-[1.5rem] font-['Calibri'] font-bold text-left w-[80%]">SUBTOTAL: £{cart?.total}</h1>
