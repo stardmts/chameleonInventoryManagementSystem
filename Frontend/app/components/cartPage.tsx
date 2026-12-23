@@ -6,6 +6,7 @@ interface Cart {
     cartId: string;
     userId: string;
     cartItems: Record<string, number>;
+    total: number;
 }
 
 interface costume {
@@ -73,7 +74,9 @@ export default function Cart() {
             </div>
             ))}
         </div>
-        <h1 className = "text-white text-[3rem] font-['Calibri'] font-bold text-left w-[80%]">MY CART</h1>
+        <h1 className = "text-white text-[1.5rem] font-['Calibri'] font-bold text-left w-[80%]">SUBTOTAL: {cart.total}</h1>
+        <h1 className = "text-white text-[1.5rem] font-['Calibri'] font-bold text-left w-[80%]">VAT: {cart.total}</h1>
+        <h1 className = "text-white text-[1.5rem] font-['Calibri'] font-bold text-left w-[80%]">TOTAL: {cart.total}</h1>
     </main>
   );
 }
