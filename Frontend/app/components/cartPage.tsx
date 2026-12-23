@@ -152,11 +152,11 @@ export default function Cart() {
                               </svg>
                             )}
                             {(deletes) && (
-                              <div className = "flex flex-col w-24">
-                                <header className = "text-white"> Are you sure? </header>
+                              <div className = "flex flex-col w-48">
+                                <header className = "text-white font-['Calibri'] font-bold">ARE YOU SURE?</header>
                                 <div className = "flex flex-row space-x-2">
-                                    <button onClick = {() => removeItem(itemId, quantity)} className = "w-[50%] bg-[#0e9729] p-1 rounded-xl"> Yes </button>
-                                    <button onClick = {() => setDeletes(!deletes)} className = "w-[50%] bg-[#ff1200] p-1 rounded-xl"> No </button>
+                                    <button onClick = {() => removeItem(itemId, quantity)} className = "w-[50%] bg-[#0e9729] p-1 rounded-xl font-['Calibri'] font-bold">YES</button>
+                                    <button onClick = {() => setDeletes(!deletes)} className = "w-[50%] bg-[#ff1200] p-1 rounded-xl font-['Calibri'] font-bold">NO</button>
                                 </div>
                             </div>
                             )}
