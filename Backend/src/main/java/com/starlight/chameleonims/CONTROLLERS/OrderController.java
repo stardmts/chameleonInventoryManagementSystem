@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.starlight.chameleonims.ENUMS.LoanStatus;
+import com.starlight.chameleonims.ENUMS.OrderStatus;
 import com.starlight.chameleonims.Loan;
 import com.starlight.chameleonims.Order;
 import com.starlight.chameleonims.REPOSITORIES.LoanRepository;
@@ -95,28 +96,24 @@ public class OrderController {
         List<Loan> loans = loanRepository.findByOrderId(orderId);
 
         
-        switch (toUpdate.getStatus()) {
-            case IN_TRANSIT -> {
-                for (Loan loan : loans) {
-                    loan.setStatus(LoanStatus.IN_TRANSIT);
-                }
+        if (toUpdate.getStatus().equals(OrderStatus.IN_TRANSIT)) {
+            for (Loan loan : loans) {
+                loan.setStatus(LoanStatus.IN_TRANSIT);
             }
-            case OUT_ON_HIRE -> {
-                for (Loan loan : loans) {
-                    loan.setStatus(LoanStatus.OUT_ON_HIRE);
-                }
+        }
+        else if (toUpdate.getStatus().equals(OrderStatus.OUT_ON_HIRE)) {
+            for (Loan loan : loans) {
+                loan.setStatus(LoanStatus.OUT_ON_HIRE);
             }
-            case RETURNED -> {
-                for (Loan loan : loans) {
-                    loan.setStatus(LoanStatus.READY_TO_RETURN);
-                }
+        }
+        else if (toUpdate.getStatus().equals(OrderStatus.RETURNED)) {
+            for (Loan loan : loans) {
+                loan.setStatus(LoanStatus.READY_TO_RETURN);
             }
-            case COMPLETED -> {
-                loanRepository.deleteAllInBatch(loans);
-                orderRepository.delete(toUpdate);
-            }
-            default -> {
-            }
+        }
+        else if (toUpdate.getStatus().equals(OrderStatus.COMPLETED)) {
+            loanRepository.deleteAllInBatch(loans);
+            orderRepository.delete(toUpdate);
         }
 
         return ResponseEntity.ok("Order updated successfully");
