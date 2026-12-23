@@ -99,16 +99,19 @@ public class OrderController {
         if (toUpdate.getStatus().equals(OrderStatus.IN_TRANSIT)) {
             for (Loan loan : loans) {
                 loan.setStatus(LoanStatus.IN_TRANSIT);
+                loanRepository.save(loan);
             }
         }
         else if (toUpdate.getStatus().equals(OrderStatus.OUT_ON_HIRE)) {
             for (Loan loan : loans) {
                 loan.setStatus(LoanStatus.OUT_ON_HIRE);
+                loanRepository.save(loan);
             }
         }
         else if (toUpdate.getStatus().equals(OrderStatus.RETURNED)) {
             for (Loan loan : loans) {
                 loan.setStatus(LoanStatus.READY_TO_RETURN);
+                loanRepository.save(loan);
             }
         }
         else if (toUpdate.getStatus().equals(OrderStatus.COMPLETED)) {
