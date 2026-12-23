@@ -87,8 +87,6 @@ export default function Cart() {
         if(!response.ok) {
           throw new Error('Http error' + response.status)
         }
-    
-        const data = await response.json();
                
       } catch (err) {
         console.error("Cart update error", err)
@@ -116,9 +114,7 @@ export default function Cart() {
         if(!response.ok) {
           throw new Error('Http error' + response.status)
         }
-    
-        const data = await response.json();
-               
+        
       } catch (err) {
         console.error("Cart update error", err)
       }
