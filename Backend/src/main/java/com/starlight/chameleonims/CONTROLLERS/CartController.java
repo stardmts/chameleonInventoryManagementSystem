@@ -98,7 +98,9 @@ public class CartController {
 
             cart.setCartItems(cartItems);
 
-            BigDecimal newTotal = (cart.getTotal()).add(costumeToAdd.getCost());
+            BigDecimal addToTotal = (costumeToAdd.getCost()).multiply(new BigDecimal(cartItem.getQuantity()));
+
+            BigDecimal newTotal = (cart.getTotal()).add(addToTotal);
 
             cart.setTotal(newTotal);
 
@@ -112,7 +114,9 @@ public class CartController {
 
         cart.setCartItems(cartItems);
 
-        BigDecimal newTotal = (cart.getTotal()).add(costumeToAdd.getCost());
+        BigDecimal addToTotal = (costumeToAdd.getCost()).multiply(new BigDecimal(cartItem.getQuantity()));
+
+        BigDecimal newTotal = (cart.getTotal()).add(addToTotal);
 
         cart.setTotal(newTotal);
 
@@ -155,7 +159,9 @@ public class CartController {
 
             cart.setCartItems(cartItems);
             
-            BigDecimal newTotal = (cart.getTotal()).subtract(costumeToRemove.getCost());
+            BigDecimal removeFromTotal = (costumeToRemove.getCost()).multiply(new BigDecimal(cartItem.getQuantity()));
+
+            BigDecimal newTotal = (cart.getTotal()).subtract(removeFromTotal);
 
             cart.setTotal(newTotal);
 
@@ -186,17 +192,27 @@ public class CartController {
 
         if (cartItem.getQuantity() == null) return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Quantity not provided");
 
+        if (cartItem.getQuantity() <= 0) return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Quantity not valid");
+
         Cart cart = cartRepository.findByUserId(userId);
 
         if (cart == null) return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Cart doesn't exist");
 
-        Costume costumeToAdd = costumeRepository.findById(cartItem.getCostumeId()).orElse(null);
+        Costume costumeToUpdate = costumeRepository.findById(cartItem.getCostumeId()).orElse(null);
 
-        if (costumeToAdd == null) return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Costume doesnt exist");
+        if (costumeToUpdate == null) return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Costume doesnt exist");
 
         Map<String, Integer> cartItems = cart.getCartItems();
 
         if (cartItems.containsKey(cartItem.getCostumeId())) {
+
+            BigDecimal addToTotal = (costumeToUpdate.getCost()).multiply(new BigDecimal(cartItem.getQuantity()));
+
+            BigDecimal removeFromTotal = (costumeToUpdate.getCost()).multiply(new BigDecimal(cartItems.get(cartItem.getCostumeId())));
+
+            BigDecimal newTotal = (cart.getTotal()).subtract(removeFromTotal).add(addToTotal);
+
+            cart.setTotal(newTotal);
 
             cartItems.put(cartItem.getCostumeId(), cartItem.getQuantity());
 

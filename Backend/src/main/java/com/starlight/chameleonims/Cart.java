@@ -6,6 +6,8 @@ import java.util.Map;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -29,6 +31,7 @@ public class Cart {
     @Column(name = "cart_items", columnDefinition = "jsonb")
     private Map<String, Integer> cartItems;
 
+    @JsonFormat(shape = JsonFormat.Shape.STRING)
     @Column(name = "total")
     private BigDecimal total;
 
