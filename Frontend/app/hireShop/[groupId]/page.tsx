@@ -6,6 +6,7 @@ import Footer from "../../components/footer";
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import { useAuth } from "../../../context/AuthContext";
 
 interface Group {
     groupId: string;
@@ -57,6 +58,8 @@ interface CartItem {
 }
 
 export default function productPage() {
+
+    const { isSignedIn } = useAuth();
 
     const params = useParams();
 
@@ -237,7 +240,7 @@ export default function productPage() {
                                                         <div className = "flex flex-col space-y-0">
                                                             <input type = "number" min = "1" max = {costume.quantity} value = {quantities[costume.costumeId] ?? ""} onChange = {(e) => updateQuantity(costume.costumeId, Number(e.target.value))} placeholder = "0" className = "bg-[#484848] lg:w-50 p-2 border-l-2 border-white"/>
                                                         </div> 
-                                                        <button onClick = {() => {addToCart(costume.costumeId, quantities[costume.costumeId])}} className = "shrink-0 whitespace-nowrap text-sm text-white bg-[#323232] border-l-2 border-r-2 border-white rounded-r-full px-2 font-['Calibri'] font-bold">ADD TO CART</button>
+                                                        <button onClick = {() => {addToCart(costume.costumeId, quantities[costume.costumeId])}} className = "shrink-0 whitespace-nowrap text-sm text-white bg-[#323232] border-l-2 border-r-2 border-white rounded-r-full px-2 font-['Calibri'] font-bold">{isSignedIn ? "ADD TO CART" : "SIGN IN TO ADD ITEMS TO CART"}</button>
                                                     </div>
                                                 </div>
                                             ))}
