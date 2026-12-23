@@ -155,8 +155,8 @@ export default function Cart() {
                               <div className = "flex flex-row w-96">
                                 <header className = "text-white font-['Calibri'] font-bold">ARE YOU SURE?</header>
                                 <div className = "flex flex-row space-x-2 w-full">
-                                    <button onClick = {() => removeItem(itemId, quantity)} className = "w-[50%] bg-[#0e9729] p-1 rounded-xl font-['Calibri'] font-bold">YES</button>
-                                    <button onClick = {() => setDeletes(!deletes)} className = "w-[50%] bg-[#ff1200] p-1 rounded-xl font-['Calibri'] font-bold">NO</button>
+                                    <button onClick = {() => removeItem(itemId, quantity)} className = "w-[50%] bg-[#0e9729] rounded-xl font-['Calibri'] font-bold">YES</button>
+                                    <button onClick = {() => setDeletes(!deletes)} className = "w-[50%] bg-[#ff1200] rounded-xl font-['Calibri'] font-bold">NO</button>
                                 </div>
                             </div>
                             )}
