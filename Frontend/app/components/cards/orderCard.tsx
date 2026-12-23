@@ -113,7 +113,6 @@ export default function orderCard({orderId, userEmailAddress, startDate, endDate
                 )}
                 {picked && (
                     <div className = "flex flex-col text-left space-y-2 w-full">
-                        <header className = "lg:text-2xl text-white"> Order number: {orderId} | Order for: {userEmailAddress} </header>
                         <div className = "flex flex-row justify-between px-5">
                             <header className = "lg:text-2xl text-white"> Order number: {orderId} | Order for: {userEmailAddress} </header>
                             <button onClick = {() => {setPicked(!picked), window.location.reload()}}className = "text-white bg-[#484848] border-2 border-white rounded-full p-1 font-['Calibri'] font-bold"> CLOSE ORDER </button>
@@ -122,23 +121,17 @@ export default function orderCard({orderId, userEmailAddress, startDate, endDate
                             {loans.map((loan) => (<LoanCard key = {loan.loanId} loanId = {loan.loanId} orderId = {loan.orderId} startDate = {loan.startDate} endDate = {loan.endDate} costumeId = {loan.costumeId} quantity = {loan.quantity} status = {loan.status}/>))}
                         </div>
                         <div className = "flex flex-row space-x-2 w-full">
-                            <button onClick = {() => {setAdd(!add)}} className = "flex flex-row w-30 items-center px-2 py-2 border-2 border-white rounded-full font-['Calibri'] font-bold">
+                            <button onClick = {() => {setAdd(!add)}} className = "flex flex-row w-30 items-center p-1 border-2 border-white rounded-full font-['Calibri'] font-bold">
                                 {!add ? "ADD TO ORDER" : "CLOSE" }
                             </button>
                             {(status === "READY_FOR_HIRE") && (
-                                <button onClick = {() => {updateOrder("IN_TRANSIT")}} className = "flex flex-row w-30 items-center px-2 py-2 border-2 border-white rounded-full font-['Calibri'] font-bold">
-                                    SHIP ORDER
-                                </button>
+                                <button onClick = {() => {updateOrder("IN_TRANSIT")}} className = "p-1 border-2 border-white rounded-full font-['Calibri'] font-bold">SHIP ORDER</button>
                             )}
                             {(status === "IN_TRANSIT") && (
-                                <button onClick = {() => {updateOrder("OUT_ON_HIRE")}} className = "flex flex-row w-30 items-center px-2 py-2 border-2 border-white rounded-full font-['Calibri'] font-bold">
-                                    MARK AS RECIEVED BY CUSTOMER
-                                </button>
+                                <button onClick = {() => {updateOrder("OUT_ON_HIRE")}} className = "p-1 border-2 border-white rounded-full font-['Calibri'] font-bold">MARK AS RECIEVED BY CUSTOMER</button>
                             )}
                             {(status === "OUT_ON_HIRE") && (
-                                <button onClick = {() => {updateOrder("RETURNED")}} className = "flex flex-row w-30 items-center px-2 py-2 border-2 border-white rounded-full font-['Calibri'] font-bold">
-                                    MARK ORDER AS RETURNED
-                                </button>
+                                <button onClick = {() => {updateOrder("RETURNED")}} className = "p-1 border-2 border-white rounded-full font-['Calibri'] font-bold">MARK ORDER AS RETURNED</button>
                             )}
                         </div>
                         {add && (
