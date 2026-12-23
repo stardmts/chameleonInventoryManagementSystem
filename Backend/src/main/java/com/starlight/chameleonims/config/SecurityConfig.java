@@ -46,7 +46,7 @@ public class SecurityConfig {
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/Auth/SignIn","/api/Groups/CheckAvailability").permitAll()
-                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/Groups", "/api/Groups/*", "/api/Groups/Filter/**", "/api/Groups/Search/**", "/api/Costumes/Group/*").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/Groups", "/api/Groups/*", "/api/Groups/Filter/**", "/api/Groups/Search/**", "/api/Costumes/Group/*", "/api/Auth/me").permitAll()
                 .anyRequest().authenticated()
             );
         http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
