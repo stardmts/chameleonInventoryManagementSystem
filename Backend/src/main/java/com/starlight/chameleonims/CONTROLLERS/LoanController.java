@@ -166,6 +166,8 @@ public class LoanController {
 
         Long pickedCount = loans.stream().filter(loan -> loan.getStatus() == LoanStatus.PICKED).count();
 
+        Long returnedCount = loans.stream().filter(loan -> loan.getStatus() == LoanStatus.RETURNED).count();
+
         Order order = orderRepository.findById(toUpdate.getOrderId()).orElse(null);
 
         if (order != null ) {
@@ -179,6 +181,11 @@ public class LoanController {
             }
             else if (pickedCount == 0) {
                 order.setStatus(OrderStatus.TO_BE_PICKED);
+            }
+
+            if (returnedCount == loans.size()) {
+                loanRepository.deleteAllInBatch(loans);
+                orderRepository.delete(order);
             }
         }
 
