@@ -97,6 +97,10 @@ public class CostumeController {
             newSizes[newSizes.length - 1] = costume.getSize();
 
             group.setGroupSizes(newSizes);
+
+            Integer newQuantity = (group.getGroupQuantity() + costume.getQuantity());
+
+            group.setGroupQuantity(newQuantity);
         
         }
 

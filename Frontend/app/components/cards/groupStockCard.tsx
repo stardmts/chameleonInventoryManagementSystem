@@ -9,8 +9,13 @@ interface Group {
     groupQuantity: number;
     groupCategories: string[];
     groupColours: string[];
-    groupSizes: string[];
+    groupSizes: CostumeSizeOption[];
     imageUrl: string[];
+}
+
+interface CostumeSizeOption {
+    name: string;
+    displayLabel: string;
 }
 
 
@@ -32,7 +37,7 @@ export default function GroupStockCard({groupId, groupName, cost, groupCategorie
                     </div>
                 </div>
                 <p className = "px-10 w-full">
-                    {groupId} | {groupName} | Colours: {groupColours.join(", ")} | Sizes: {groupSizes.join(", ")} |  Categories: {groupCategories.join(", ")} | Total quantity: {groupQuantity}
+                    {groupId} | {groupName} | Colours: {groupColours.join(", ")} | Sizes:{' '} {groupSizes?.map((size) => size.displayLabel).join(', ')} |  Categories: {groupCategories.join(", ")} | Total quantity: {groupQuantity}
                 </p>
             </div>
         </main>

@@ -42,6 +42,7 @@ interface CostumeAvailability {
     costumeId: string;
     size: CostumeSizeOption;
     quantity: number;
+    cost: number;
 }
 
 interface AvailabilityCheck {
@@ -218,7 +219,7 @@ export default function productPage() {
                                                 <div key = {costume.costumeId} className = "flex flex-row w-[90%] space-x-5 justify-between border-t-2 border-r-2 border-b-2 border-white rounded-full">
                                                     <div className = "flex flex-row space-x-5 items-center">
                                                         <div className = "bg-[#323232] rounded-full border-l-2 border-r-2 border-white items-center p-2 px-3"> {costume.size?.displayLabel} </div>
-                                                        <h1 className = "font-['Calibri'] font-bold"> TOTAL QUANTITY: {costume.quantity} | CHOOSE YOUR DATES TO SEE AVAILABLE QUANTITY</h1>
+                                                        <h1 className = "font-['Calibri'] font-bold"> TOTAL QUANTITY: {costume.quantity} | HIRE PRICE £{costume.cost}0 | CHOOSE YOUR DATES TO SEE AVAILABLE QUANTITY</h1>
                                                     </div>
                                                 </div>
                                             ))}
@@ -230,7 +231,7 @@ export default function productPage() {
                                                 <div key = {costume.costumeId} className = "flex flex-row w-[90%] space-x-5 justify-between border-t-2 border-b-2 border-white rounded-full">
                                                     <div className = "flex flex-row space-x-5 items-center">
                                                         <div className = "bg-[#323232] rounded-full border-l-2 border-r-2 border-white items-center p-2"> {costume.size?.displayLabel} </div>
-                                                        <h1 className = "font-['Calibri'] font-bold"> QUANTITY AVAILABLE: {costume.quantity} </h1>
+                                                        <h1 className = "font-['Calibri'] font-bold"> QUANTITY AVAILABLE: {costume.quantity} | HIRE PRICE £{costume.cost}0 </h1>
                                                     </div>
                                                     <div className = "flex flex-row">
                                                         <div className = "flex flex-col space-y-0">
@@ -242,7 +243,6 @@ export default function productPage() {
                                             ))}
                                         </div>
                                     )}
-                                    {/* here is the sizes and add to basket stuff */}
                                 </div>
                                 <button onClick = {() => setSizeGuideOpen(!sizeGuideOpen)} className = "flex flex-row items-right font-['Calibri'] font-bold hover:underline">
                                     SIZE GUIDE 📏

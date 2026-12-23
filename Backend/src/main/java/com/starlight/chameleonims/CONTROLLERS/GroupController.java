@@ -188,7 +188,7 @@ public class GroupController {
 
                 }
 
-                CostumeAvailability costumeAvailability = new CostumeAvailability((costume.getCostumeId()), (costume.getSize()), availableQuantity);
+                CostumeAvailability costumeAvailability = new CostumeAvailability((costume.getCostumeId()), (costume.getSize()), availableQuantity, (costume.getCost()));
 
                 availabilities.add(costumeAvailability);
 
