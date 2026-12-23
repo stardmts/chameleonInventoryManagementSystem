@@ -13,8 +13,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.starlight.chameleonims.DTOS.SignInDTO;
+import com.starlight.chameleonims.REPOSITORIES.UserRepository;
 import com.starlight.chameleonims.SECURITY.JwtUtils;
 import com.starlight.chameleonims.SERVICES.AuthService;
+import com.starlight.chameleonims.User;
 
 @RestController
 @RequestMapping("/api/Auth")
@@ -24,9 +26,12 @@ public class AuthController {
 
     private final JwtUtils jwtUtils;
 
-    public AuthController(AuthService authService, JwtUtils jwtUtils) {
+    private final UserRepository userRepository;
+
+    public AuthController(AuthService authService, JwtUtils jwtUtils, UserRepository userRepository) {
         this.authService = authService;
         this.jwtUtils = jwtUtils;
+        this.userRepository = userRepository;
     }
 
     @PostMapping("/SignIn")
@@ -59,7 +64,10 @@ public class AuthController {
     @GetMapping("/me")
     public ResponseEntity<?> me(Authentication authentication) {
         if (authentication == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-        return ResponseEntity.ok(authentication.getName());
+
+         User user = userRepository.findByUserEmail(authentication.getName()).orElse(null);
+
+        return ResponseEntity.ok(user.getUserId());
     }
 
 }
