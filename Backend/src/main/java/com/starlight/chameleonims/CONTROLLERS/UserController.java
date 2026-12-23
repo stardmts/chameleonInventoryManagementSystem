@@ -1,5 +1,6 @@
 package com.starlight.chameleonims.CONTROLLERS;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -86,7 +87,7 @@ public class UserController {
 
         transactionService.createTransaction(authentication, "User: " + user.getUserId() + " has been created.");
 
-        Cart cart = new Cart(null, user.getUserId(), Map.of());
+        Cart cart = new Cart(null, user.getUserId(), Map.of(), (new BigDecimal("0")));
 
         cartRepository.save(cart);
 

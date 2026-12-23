@@ -1,5 +1,6 @@
 package com.starlight.chameleonims;
 
+import java.math.BigDecimal;
 import java.util.Map;
 
 import org.hibernate.annotations.JdbcTypeCode;
@@ -28,12 +29,16 @@ public class Cart {
     @Column(name = "cart_items", columnDefinition = "jsonb")
     private Map<String, Integer> cartItems;
 
+    @Column(name = "total")
+    private BigDecimal total;
+
     public Cart () {}
 
-    public Cart(String cartId, String userId, Map<String, Integer> cartItems) {
+    public Cart(String cartId, String userId, Map<String, Integer> cartItems, BigDecimal total) {
         this.cartId = cartId;
         this.userId = userId;
         this.cartItems = cartItems;
+        this.total = total;
     }
 
     public String getCartId() {
@@ -58,6 +63,14 @@ public class Cart {
 
     public void setCartItems(Map<String, Integer> cartItems) {
         this.cartItems = cartItems;
+    }
+
+    public BigDecimal getTotal() {
+        return total;
+    }
+
+    public void setTotal(BigDecimal total) {
+        this.total = total;
     }
 
 }

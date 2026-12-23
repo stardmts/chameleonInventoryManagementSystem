@@ -1,5 +1,6 @@
 package com.starlight.chameleonims.CONTROLLERS;
 
+import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Map;
 
@@ -97,6 +98,10 @@ public class CartController {
 
             cart.setCartItems(cartItems);
 
+            BigDecimal newTotal = (cart.getTotal()).add(costumeToAdd.getCost());
+
+            cart.setTotal(newTotal);
+
             cartRepository.save(cart);
 
             return ResponseEntity.ok("Item added to cart");
@@ -106,6 +111,10 @@ public class CartController {
         cartItems.put(cartItem.getCostumeId(), cartItem.getQuantity());
 
         cart.setCartItems(cartItems);
+
+        BigDecimal newTotal = (cart.getTotal()).add(costumeToAdd.getCost());
+
+        cart.setTotal(newTotal);
 
         cartRepository.save(cart);
 
@@ -145,6 +154,10 @@ public class CartController {
             cartItems.remove(cartItem.getCostumeId());
 
             cart.setCartItems(cartItems);
+            
+            BigDecimal newTotal = (cart.getTotal()).subtract(costumeToRemove.getCost());
+
+            cart.setTotal(newTotal);
 
             cartRepository.save(cart);
 
@@ -238,8 +251,7 @@ public class CartController {
                         .putMetadata("costume_id", entry.getKey())
                         .build())
                     .build())
-                .build());
-            
+                .build());     
         }
 
         Session session = stripeClient.v1().checkout().sessions().create(builder.build());
