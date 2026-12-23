@@ -63,7 +63,7 @@ export default function Cart() {
   };
 
   return (
-    <main className = "flex flex-col bg-[#262626] min-h-screen items-center w-full">  
+    <main className = "relative flex flex-col bg-[#262626] min-h-screen items-center w-full">  
         <h1 className = "text-white text-[3rem] font-['Calibri'] font-bold text-left w-[80%]">MY CART</h1>
         <div className = "flex flex-col space-y-2 w-[80%] border-2 border-[#484848] items-center rounded-xl py-2">
             {items.map(([itemId, quantity]) => (
@@ -76,7 +76,7 @@ export default function Cart() {
                             {costumes.find((costume) => costume.costumeId === itemId)?.name} | QUANTITY: {quantity} | COST PER ITEM: £{costumes.find((costume) => costume.costumeId === itemId)?.cost}
                         </div>
                         <div className = "flex flex-row space-x-5 p-2 justify-between">
-                          <input type = "number" min = "1" max = {costumes.find((costume) => costume.costumeId === itemId)?.quantity} value = {quantities[costumes.find((costume) => costume.costumeId === itemId)?.costumeId] ?? ""} onChange = {(e) => updateQuantity(costumes.find((costume) => costume.costumeId === itemId)?.costumeId, Number(e.target.value))} placeholder = "0" className = "bg-[#484848] lg:w-50 p-2 border-l-2 border-white"/>
+                          <input type = "number" min = "1" max = {costumes.find((costume) => costume.costumeId === itemId)?.quantity} value = {quantities[costumes.find((costume) => costume.costumeId === itemId)?.costumeId] ?? ""} onChange = {(e) => updateQuantity(costumes.find((costume) => costume.costumeId === itemId)?.costumeId, Number(e.target.value))} placeholder = {String(quantities[costumes.find((costume) => costume.costumeId === itemId)?.costumeId] ?? "")} className = "bg-[#484848] lg:w-50 p-2 border-l-2 border-white"/>
                           <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 6h18"/>
                             <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
