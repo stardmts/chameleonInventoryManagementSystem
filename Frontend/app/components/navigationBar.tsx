@@ -18,11 +18,12 @@ export default function NavBar() {
   }, []);
 
   const handleSignOut = async() => {
-    await fetch("api/Auth/logOut", {
+    await fetch("api/Auth/SignOut", {
       method: "POST",
       credentials: "include"
     });
 
+    setSignedIn(false)
     router.push('/');
   }
 

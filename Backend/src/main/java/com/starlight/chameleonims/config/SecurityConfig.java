@@ -45,7 +45,7 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/Auth/SignIn","/api/Groups/CheckAvailability").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/Auth/SignIn","/api/Groups/CheckAvailability", "/api/Auth/SignOut").permitAll()
                 .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/Groups", "/api/Groups/*", "/api/Groups/Filter/**", "/api/Groups/Search/**", "/api/Costumes/Group/*", "/api/Auth/me").permitAll()
                 .requestMatchers("/error").permitAll()
                 .anyRequest().authenticated()
