@@ -184,9 +184,9 @@ export default function productPage() {
     }
 
     return (
-        <div className = "bg-[#262626]">
+        <div className = "flex flex-col min-h-screen w-full bg-[#262626]">
             <NavBar  />
-            <a href = "/hireShop" className = "text-white font-['Calibri'] font-bold px-5">← BACK</a>
+            <a href = "/hireShop" className = "text-white font-['Calibri'] font-bold px-5 py-10">← BACK</a>
             <main className="flex-col w-full bg-[#262626] min-h-screen">
                     {!group ? (
                         <div className="flex-col w-full bg-[#262626] min-h-screen">
