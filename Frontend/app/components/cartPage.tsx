@@ -62,6 +62,46 @@ export default function Cart() {
     setQuantities((prev) => ({ ...prev, [costumeId]: value }));
   };
 
+  const updateItem = async (search: string) => {
+        try {
+                
+            if (search == "") {
+                return;
+            }
+    
+            const response = await fetch(`/api/Groups/Search/${search}`, {credentials: 'include'})
+    
+            if(!response.ok) {
+                throw new Error('Http error' + response.status)
+            }
+    
+            const data = await response.json();
+                
+        } catch (err) {
+            console.error("Search error", err)
+        }
+    };
+
+  const removeItem = async (search: string) => {
+        try {
+                
+            if (search == "") {
+                return;
+            }
+    
+            const response = await fetch(`/api/Groups/Search/${search}`, {credentials: 'include'})
+    
+            if(!response.ok) {
+                throw new Error('Http error' + response.status)
+            }
+    
+            const data = await response.json();
+                
+        } catch (err) {
+            console.error("Search error", err)
+        }
+    };
+
   return (
     <main className = "relative flex flex-col bg-[#262626] min-h-screen items-center w-full">  
         <h1 className = "text-white text-[3rem] font-['Calibri'] font-bold text-left w-[80%]">MY CART</h1>
@@ -77,10 +117,10 @@ export default function Cart() {
                         </div>
                         <div className = "flex flex-row space-x-5 p-2 justify-between">
                           <div className = "flex flex-row space-x-2">
-                            <input type = "number" min = "1" max = {costumes.find((costume) => costume.costumeId === itemId)?.quantity} value = {quantities[costumes.find((costume) => costume.costumeId === itemId)?.costumeId] ?? ""} onChange = {(e) => updateQuantity(costumes.find((costume) => costume.costumeId === itemId)?.costumeId, Number(e.target.value))} className = "lg:w-25"/>
-                            <button onClick = {() => {}} className = "text-white bg-[#484848] border-2 border-white rounded-full p-1 font-['Calibri'] font-bold">UPDATE</button>
+                            <input type = "number" min = "1" max = {costumes.find((costume) => costume.costumeId === itemId)?.quantity} value = {quantities[costumes.find((costume) => costume.costumeId === itemId)?.costumeId] ?? ""} onChange = {(e) => updateQuantity(costumes.find((costume) => costume.costumeId === itemId)?.costumeId, Number(e.target.value))} className = "lg:w-25 border-2 border-white rounded-full"/>
+                            <button onClick = {() => {updateItem("update")}} className = "text-white bg-[#484848] border-2 border-white rounded-full p-1 font-['Calibri'] font-bold">UPDATE</button>
                           </div>
-                          <button onClick = {() => {}}>
+                          <button onClick = {() => {removeItem("")}}>
                             <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                               <path d="M3 6h18"/>
                               <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
