@@ -8,6 +8,10 @@ export async function proxy(request: NextRequest) {
 
     const { pathname } = request.nextUrl;
 
+    if (pathname.startsWith('/api/')) {
+        return NextResponse.next();
+    }
+
     const token = request.cookies.get('AUTH_TOKEN')?.value;
 
     if (!token) {
@@ -24,11 +28,7 @@ export async function proxy(request: NextRequest) {
 
         await jwtVerify(token, secret, {
             algorithms: ['HS256'],
-        });
-
-        if (pathname.startsWith('/api/')) {
-        return NextResponse.next();
-        }
+        });   
 
         if (pathname === '/') {
             return NextResponse.next();
@@ -60,10 +60,11 @@ export async function proxy(request: NextRequest) {
         return NextResponse.next();
 
     } catch (err) {
-
+        
         const response = NextResponse.redirect(new URL('/signIn', request.url));
         response.cookies.delete('AUTH_TOKEN');
         return response;
+        
     }
 
 }
