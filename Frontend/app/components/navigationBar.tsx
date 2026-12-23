@@ -17,6 +17,15 @@ export default function NavBar() {
       .catch(() => setSignedIn(false));
   }, []);
 
+  const handleSignOut = async() => {
+    await fetch("api/Auth/logout", {
+      method: "POST",
+      credentials: "include"
+    });
+
+    router.push('/');
+  }
+
   return (
     !signedIn ? (<nav className = "flex flex-col lg:w-full bg-[#111111]">
       <div className = "flex flex-row px-5 lg:px-10 py-2 items-center justify-between">
@@ -93,7 +102,7 @@ export default function NavBar() {
             <a href = '/' className = "hover:underline font-['Calibri'] font-bold">HOME</a>
             <a href = '/hireShop' className = "hover:underline font-['Calibri'] font-bold">COSTUMES</a>
             <a href = '/' className = "hover:underline font-['Calibri'] font-bold">CONTACT</a>
-            <button onClick = {() => {localStorage.removeItem('AUTH_TOKEN'), router.push('/')}} className = "hover:underline font-['Calibri'] font-bold">SIGN OUT</button>
+            <button onClick = {() => {handleSignOut()}} className = "hover:underline font-['Calibri'] font-bold">SIGN OUT</button>
           </div>
         </div>
         <div className = "flex flex-row block lg:hidden">
@@ -139,7 +148,7 @@ export default function NavBar() {
                   <a href = '/hireShop' className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">COSTUMES</a>
                   <a href = '/' className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">CONTACT</a>
                   <a href = '/cart' className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold"> 🛒 CART</a>
-                  <button onClick = {() => {document.cookie = "AUTH_TOKEN=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;"; router.push('/')}} className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">SIGN OUT</button>
+                  <button onClick = {() => {handleSignOut()}} className = "text-white p-1 border-t-2 border-[#484848] font-['Calibri'] font-bold">SIGN OUT</button>
                 </div>
               </div>
             )}
