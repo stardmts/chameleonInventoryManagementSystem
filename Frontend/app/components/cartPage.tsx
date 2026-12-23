@@ -123,6 +123,8 @@ export default function Cart() {
 
   const [deletes, setDeletes] = useState(false);
 
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  
   return (
     <main className = "relative flex flex-col bg-[#262626] min-h-screen items-center w-full">  
         <h1 className = "text-white text-[3rem] font-['Calibri'] font-bold text-left w-[80%]">MY CART</h1>
@@ -141,26 +143,23 @@ export default function Cart() {
                             <input type = "number" min = "1" max = {quantity} value = {quantities[costumes.find((costume) => costume.costumeId === itemId)?.costumeId] ?? ""} onChange = {(e) => updateQuantity(costumes.find((costume) => costume.costumeId === itemId)?.costumeId, Number(e.target.value))} placeholder = {String(quantity)} className = "bg-[#484848] lg:w-25 border-2 border-white rounded-full"/>
                             <button onClick = {() => {updateItem(itemId, (quantities[costumes.find((costume) => costume.costumeId === itemId)?.costumeId]))}} className = "text-white bg-[#484848] border-2 border-white rounded-full p-1 font-['Calibri'] font-bold">UPDATE</button>
                           </div>
-                          <button onClick = {() => setDeletes(!deletes)}>
-                            {(!deletes) && (
-                              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M3 6h18"/>
-                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
-                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
-                                <line x1="10" y1="11" x2="10" y2="17"/>
-                                <line x1="14" y1="11" x2="14" y2="17"/>
+                          {deletingId !== itemId ? (
+                            <button onClick={() => setDeletingId(itemId)} aria-label="Delete item">
+                              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M3 6h18" />
+                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                                <line x1="10" y1="11" x2="10" y2="17" />
+                                <line x1="14" y1="11" x2="14" y2="17" />
                               </svg>
-                            )}
-                            {(deletes) && (
-                              <div className = "flex flex-row w-96">
-                                <header className = "text-white font-['Calibri'] font-bold">ARE YOU SURE?</header>
-                                <div className = "flex flex-row space-x-2">
-                                    <button onClick = {() => removeItem(itemId, quantity)} className = "p-1 bg-[#0e9729] rounded-xl font-['Calibri'] font-bold">YES</button>
-                                    <button onClick = {() => setDeletes(!deletes)} className = "p-1 bg-[#ff1200] rounded-xl font-['Calibri'] font-bold">NO</button>
-                                </div>
+                            </button>
+                          ) : (
+                            <div className="flex flex-row items-center space-x-2">
+                              <span className="text-white font-['Calibri'] font-bold">ARE YOU SURE?</span>
+                              <button onClick={() => removeItem(itemId, quantity)} className="px-3 py-1 bg-[#0e9729] rounded-xl font-['Calibri'] font-bold">YES</button>
+                              <button onClick={() => setDeletingId(null)} className="px-3 py-1 bg-[#ff1200] rounded-xl font-['Calibri'] font-bold">NO</button>
                             </div>
-                            )}
-                          </button>
+                          )}
                         </div>
                     </div>
                 </div>
