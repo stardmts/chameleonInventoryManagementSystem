@@ -76,14 +76,19 @@ export default function Cart() {
                             {costumes.find((costume) => costume.costumeId === itemId)?.name} | QUANTITY: {quantity} | COST PER ITEM: £{costumes.find((costume) => costume.costumeId === itemId)?.cost}
                         </div>
                         <div className = "flex flex-row space-x-5 p-2 justify-between">
-                          <input type = "number" min = "1" max = {costumes.find((costume) => costume.costumeId === itemId)?.quantity} value = {quantities[costumes.find((costume) => costume.costumeId === itemId)?.costumeId] ?? ""} onChange = {(e) => updateQuantity(costumes.find((costume) => costume.costumeId === itemId)?.costumeId, Number(e.target.value))} placeholder = {String(quantities[costumes.find((costume) => costume.costumeId === itemId)?.costumeId] ?? "")} className = "bg-[#484848] lg:w-50 p-2 border-l-2 border-white"/>
-                          <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 6h18"/>
-                            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
-                            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
-                            <line x1="10" y1="11" x2="10" y2="17"/>
-                            <line x1="14" y1="11" x2="14" y2="17"/>
-                          </svg>
+                          <div className = "flex flex-row space-x-2">
+                            <input type = "number" min = "1" max = {costumes.find((costume) => costume.costumeId === itemId)?.quantity} value = {quantities[costumes.find((costume) => costume.costumeId === itemId)?.costumeId] ?? ""} onChange = {(e) => updateQuantity(costumes.find((costume) => costume.costumeId === itemId)?.costumeId, Number(e.target.value))} className = "lg:w-25"/>
+                            <button onClick = {() => {}} className = "text-white bg-[#484848] border-2 border-white rounded-full p-1 font-['Calibri'] font-bold">UPDATE</button>
+                          </div>
+                          <button onClick = {() => {}}>
+                            <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M3 6h18"/>
+                              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                              <line x1="10" y1="11" x2="10" y2="17"/>
+                              <line x1="14" y1="11" x2="14" y2="17"/>
+                            </svg>
+                          </button>
                         </div>
                     </div>
                 </div>
