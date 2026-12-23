@@ -114,7 +114,7 @@ export default function orderCard({orderId, userEmailAddress, startDate, endDate
                 {picked && (
                     <div className = "flex flex-col text-left space-y-2 w-full">
                         <div className = "flex flex-row justify-between px-5">
-                            <header className = "lg:text-2xl text-white"> Order number: {orderId} | Order for: {userEmailAddress} </header>
+                            <header className = "lg:text-2xl text-white"> Order number: {orderId} | Order for: {userEmailAddress} | Start date: {startDate} | End date: {endDate} | {status} </header>
                             <button onClick = {() => {setPicked(!picked), window.location.reload()}}className = "text-white bg-[#484848] border-2 border-white rounded-full p-1 font-['Calibri'] font-bold"> CLOSE ORDER </button>
                         </div>
                         <div className = "flex flex-col items-center space-y-2 overflow-y-auto w-full text-white rounded  py-5">

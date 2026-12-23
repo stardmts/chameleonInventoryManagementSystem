@@ -127,6 +127,18 @@ public class LoanController {
 
         Costume costume = costumeRepository.findById(costumeId).orElse(null);
 
+        List<Loan> loans = loanRepository.findByOrderId(toUpdate.getOrderId());
+
+        if (loans.isEmpty()) {
+            orderRepository.deleteById(toUpdate.getOrderId());
+        }
+
+        Long pickedCount = loans.stream().filter(loan -> loan.getStatus() == LoanStatus.PICKED).count();
+
+        Long returnedCount = loans.stream().filter(loan -> loan.getStatus() == LoanStatus.RETURNED).count();
+
+        Order order = orderRepository.findById(toUpdate.getOrderId()).orElse(null);
+
         if (costume != null) {
 
             if (toUpdate.getQuantity() == 0) {
@@ -135,6 +147,12 @@ public class LoanController {
                 costumeRepository.save(costume);
 
                 loanRepository.deleteById(toUpdate.getLoanId());
+
+                if (returnedCount == loans.size()) {
+                    loanRepository.deleteAllInBatch(loans);
+                    orderRepository.delete(order);
+                }
+
                 return ResponseEntity.ok("Loan updated successfully");
 
             }
@@ -157,18 +175,6 @@ public class LoanController {
         }
 
         loanRepository.save(toUpdate);
-
-        List<Loan> loans = loanRepository.findByOrderId(toUpdate.getOrderId());
-
-        if (loans.isEmpty()) {
-            orderRepository.deleteById(toUpdate.getOrderId());
-        }
-
-        Long pickedCount = loans.stream().filter(loan -> loan.getStatus() == LoanStatus.PICKED).count();
-
-        Long returnedCount = loans.stream().filter(loan -> loan.getStatus() == LoanStatus.RETURNED).count();
-
-        Order order = orderRepository.findById(toUpdate.getOrderId()).orElse(null);
 
         if (order != null ) {
             if (pickedCount == loans.size()) {
