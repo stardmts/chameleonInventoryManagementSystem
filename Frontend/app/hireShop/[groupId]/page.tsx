@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "../../../context/AuthContext";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 
 interface Group {
     groupId: string;
@@ -209,11 +209,11 @@ export default function productPage() {
                                     <div className="flex flex-row gap-2 space-x-5 border-2 border-white p-2 text-white rounded-full font-['Calibri'] font-bold">
                                         <label> 
                                             FROM:  
-                                            <input type = "date" value = {dateRange.from} max = {dateRange.to || undefined} onChange = {(e) => {setDateRange((prev) => ({ ...prev, from: e.target.value })), checkAvailability(dateRange.from, dateRange.to)}}/>
+                                            <input type = "date" value = {dateRange.from} max = {dateRange.to || undefined} onChange = {(e) => {setDateRange((prev) => ({ ...prev, from: e.target.value })), checkAvailability(e.target.value, dateRange.to)}}/>
                                         </label>
                                         <label>
                                             TO:  
-                                            <input type = "date" value = {dateRange.to} min = {dateRange.from || undefined} onChange = {(e) => {setDateRange((prev) => ({ ...prev, to: e.target.value })), checkAvailability(dateRange.from, dateRange.to)}}/>
+                                            <input type = "date" value = {dateRange.to} min = {dateRange.from || undefined} onChange = {(e) => {setDateRange((prev) => ({ ...prev, to: e.target.value })), checkAvailability(dateRange.from, e.target.value)}}/>
                                         </label>
                                     </div>
                                     <button className = "border-2 border-white p-2 text-white rounded-full font-['Calibri'] font-bold"> TOTAL QUANTITY: {group.groupQuantity} </button>
