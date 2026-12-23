@@ -224,7 +224,7 @@ export default function IndividualStockCard({costumeId, name, group, category, c
         userEmailAddress: "STARLIGHT_SELF_PICK",
         startDate: startDate,
         endDate: endDate,
-        status: "PICKED"
+        status: "READY_FOR_HIRE"
     }
 
     const [extractedLoanId, extractedQuantity, extractedOrderId] = typeof selectedLoan === 'string' && selectedLoan.includes(',')? selectedLoan.split(','): [selectedLoan, undefined, undefined];
