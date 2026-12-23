@@ -70,4 +70,21 @@ public class AuthController {
         return ResponseEntity.ok(user.getUserId());
     }
 
+    @PostMapping("/SignOut")
+    public ResponseEntity<?> signOut() {
+        ResponseCookie cleanCookie = ResponseCookie.from("AUTH_TOKEN", "")
+            .httpOnly(true)
+            .secure(false)
+            .path("/")
+            .maxAge(0)
+            .sameSite("Lax")
+            .build();
+
+        SecurityContextHolder.clearContext();
+
+        return ResponseEntity.ok()
+            .header(HttpHeaders.SET_COOKIE, cleanCookie.toString())
+            .body("Signed out successfully");
+    }
+
 }
