@@ -129,42 +129,48 @@ export default function Cart() {
     <main className = "relative flex flex-col bg-[#262626] min-h-screen items-center w-full">  
         <h1 className = "text-white text-[3rem] font-['Calibri'] font-bold text-left w-[80%]">MY CART</h1>
         <div className = "flex flex-col space-y-2 w-[80%] border-2 border-[#484848] items-center rounded-xl py-2">
-            {items.map(([itemId, quantity]) => (
-            <div className = "border-2 border-[#323232] text-white w-[99%] rounded-xl"> 
-                <div className = "flex flex-row space-x-5 p-2">
-                    <img src = {costumes.find((costume) => costume.costumeId === itemId)?.imageUrls?.[0]} className = "w-[6%] h-[8%] rounded-xl"/>
-                    <div className = "flex flex-col w-full">
-                        <h1 className = "text-white text-[1.5rem] font-['Calibri'] font-bold text-left w-[80%]">{itemId}</h1>
-                        <div className = "flex flex-row w-full font-['Calibri'] font-bold">
-                            {costumes.find((costume) => costume.costumeId === itemId)?.name} | QUANTITY: {quantity} | COST PER ITEM: £{costumes.find((costume) => costume.costumeId === itemId)?.cost}
-                        </div>
-                        <div className = "flex flex-row space-x-5 p-2 justify-between">
-                          <div className = "flex flex-row space-x-2">
-                            <input type = "number" min = "1" max = {quantity} value = {quantities[costumes.find((costume) => costume.costumeId === itemId)?.costumeId] ?? ""} onChange = {(e) => updateQuantity(costumes.find((costume) => costume.costumeId === itemId)?.costumeId, Number(e.target.value))} placeholder = {String(quantity)} className = "bg-[#484848] lg:w-25 border-2 border-white rounded-full"/>
-                            <button onClick = {() => {updateItem(itemId, (quantities[costumes.find((costume) => costume.costumeId === itemId)?.costumeId])), window.location.reload()}} className = "text-white bg-[#484848] border-2 border-white rounded-full p-1 font-['Calibri'] font-bold">UPDATE</button>
+            {items.length > 0 ? (
+              items.map(([itemId, quantity]) => {
+
+                const costume = costumes.find((costume) => costume.costumeId === itemId);
+
+                return (
+                  <div className = "border-2 border-[#323232] text-white w-[99%] rounded-xl"> 
+                      <div className = "flex flex-row space-x-5 p-2">
+                          <img src = {costume?.imageUrls?.[0]} className = "w-[6%] h-[8%] rounded-xl"/>
+                          <div className = "flex flex-col w-full">
+                              <h1 className = "text-white text-[1.5rem] font-['Calibri'] font-bold text-left w-[80%]">{itemId}</h1>
+                              <div className = "flex flex-row w-full font-['Calibri'] font-bold">
+                                  {costume?.name} | QUANTITY: {quantity} | COST PER ITEM: £{costume?.cost}
+                              </div>
+                              <div className = "flex flex-row space-x-5 p-2 justify-between">
+                                <div className = "flex flex-row space-x-2">
+                                  <input type = "number" min = "1" max = {quantity} value = {quantities[costume?.costumeId] ?? ""} onChange = {(e) => updateQuantity(costume?.costumeId, Number(e.target.value))} placeholder = {String(quantity)} className = "bg-[#484848] lg:w-25 border-2 border-white rounded-full"/>
+                                  <button onClick = {() => {updateItem(itemId, (quantities[costume?.costumeId])), window.location.reload()}} className = "text-white bg-[#484848] border-2 border-white rounded-full p-1 font-['Calibri'] font-bold">UPDATE</button>
+                                </div>
+                                {deletingId !== itemId ? (
+                                  <button onClick={() => setDeletingId(itemId)} aria-label="Delete item">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                      <path d="M3 6h18" />
+                                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                                      <line x1="10" y1="11" x2="10" y2="17" />
+                                      <line x1="14" y1="11" x2="14" y2="17" />
+                                    </svg>
+                                  </button>
+                                ) : (
+                                  <div className="flex flex-row items-center space-x-2">
+                                    <span className="text-white font-['Calibri'] font-bold">ARE YOU SURE?</span>
+                                    <button onClick={() => {removeItem(itemId, quantity), window.location.reload()}} className="px-3 py-1 bg-[#0e9729] rounded-xl font-['Calibri'] font-bold">YES</button>
+                                    <button onClick={() => setDeletingId(null)} className="px-3 py-1 bg-[#ff1200] rounded-xl font-['Calibri'] font-bold">NO</button>
+                                  </div>
+                                )}
                           </div>
-                          {deletingId !== itemId ? (
-                            <button onClick={() => setDeletingId(itemId)} aria-label="Delete item">
-                              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M3 6h18" />
-                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-                                <line x1="10" y1="11" x2="10" y2="17" />
-                                <line x1="14" y1="11" x2="14" y2="17" />
-                              </svg>
-                            </button>
-                          ) : (
-                            <div className="flex flex-row items-center space-x-2">
-                              <span className="text-white font-['Calibri'] font-bold">ARE YOU SURE?</span>
-                              <button onClick={() => {removeItem(itemId, quantity), window.location.reload()}} className="px-3 py-1 bg-[#0e9729] rounded-xl font-['Calibri'] font-bold">YES</button>
-                              <button onClick={() => setDeletingId(null)} className="px-3 py-1 bg-[#ff1200] rounded-xl font-['Calibri'] font-bold">NO</button>
-                            </div>
-                          )}
-                        </div>
-                    </div>
-                </div>
-            </div>
-            ))}
+                      </div>
+                  </div>
+                </div> )})) : (
+                <h1 className = "text-white text-[3rem] font-['Calibri'] font-bold text-left w-[80%]">YOUR CART IS EMPTY</h1>
+              )}
         </div>
         <h1 className = "text-white text-[1.5rem] font-['Calibri'] font-bold text-left w-[80%]">SUBTOTAL: £{cart?.total}</h1>
         <h1 className = "text-white text-[1.5rem] font-['Calibri'] font-bold text-left w-[80%]">VAT: £</h1>
