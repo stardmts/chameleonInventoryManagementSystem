@@ -244,7 +244,7 @@ export default function productPage() {
                                         </div>
                                     )}
                                 </div>
-                                <div className = "flex flex-row justify-between">
+                                <div className = "flex flex-row w-[90%] justify-between">
                                     <h1 className = "font-['Calibri'] font-bold">PRODUCT CODE: {group_id}</h1>
                                     <button onClick = {() => setSizeGuideOpen(!sizeGuideOpen)} className = "font-['Calibri'] font-bold hover:underline">
                                         SIZE GUIDE 📏
