@@ -55,7 +55,6 @@ export default function StockPage() {
 
     const clearAll = () => {
         setCostumes([]);
-        setTools([]);
         setProps([]);
     }
 
@@ -115,7 +114,7 @@ export default function StockPage() {
     };
         
     const loadAll = async () => {
-        await Promise.all([loadCostumes(),loadProps(),loadTools()]);
+        await Promise.all([loadCostumes(),loadProps()]);
     }
 
     useEffect(() => {
