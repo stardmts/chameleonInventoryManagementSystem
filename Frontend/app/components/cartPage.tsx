@@ -117,7 +117,7 @@ export default function Cart() {
                         </div>
                         <div className = "flex flex-row space-x-5 p-2 justify-between">
                           <div className = "flex flex-row space-x-2">
-                            <input type = "number" min = "1" max = {costumes.find((costume) => costume.costumeId === itemId)?.quantity} value = {quantities[costumes.find((costume) => costume.costumeId === itemId)?.costumeId] ?? ""} onChange = {(e) => updateQuantity(costumes.find((costume) => costume.costumeId === itemId)?.costumeId, Number(e.target.value))} className = "lg:w-25 border-2 border-white rounded-full"/>
+                            <input type = "number" min = "1" max = {costumes.find((costume) => costume.costumeId === itemId)?.quantity} value = {quantities[costumes.find((costume) => costume.costumeId === itemId)?.costumeId] ?? ""} onChange = {(e) => updateQuantity(costumes.find((costume) => costume.costumeId === itemId)?.costumeId, Number(e.target.value))} placeholder = {String(quantity)} className = "bg-[#484848] lg:w-25 border-2 border-white rounded-full"/>
                             <button onClick = {() => {updateItem("update")}} className = "text-white bg-[#484848] border-2 border-white rounded-full p-1 font-['Calibri'] font-bold">UPDATE</button>
                           </div>
                           <button onClick = {() => {removeItem("")}}>
@@ -135,9 +135,9 @@ export default function Cart() {
             </div>
             ))}
         </div>
-        <h1 className = "text-white text-[1.5rem] font-['Calibri'] font-bold text-left w-[80%]">SUBTOTAL: {cart?.total}</h1>
-        <h1 className = "text-white text-[1.5rem] font-['Calibri'] font-bold text-left w-[80%]">VAT: {cart?.total}</h1>
-        <h1 className = "text-white text-[1.5rem] font-['Calibri'] font-bold text-left w-[80%]">TOTAL: {cart?.total}</h1>
+        <h1 className = "text-white text-[1.5rem] font-['Calibri'] font-bold text-left w-[80%]">SUBTOTAL: £{cart?.total}</h1>
+        <h1 className = "text-white text-[1.5rem] font-['Calibri'] font-bold text-left w-[80%]">VAT: £</h1>
+        <h1 className = "text-white text-[1.5rem] font-['Calibri'] font-bold text-left w-[80%]">TOTAL: £{cart?.total}</h1>
     </main>
   );
 }
