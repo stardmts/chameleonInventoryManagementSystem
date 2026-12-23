@@ -70,7 +70,7 @@ public class AuthController {
         return ResponseEntity.ok(user.getUserId());
     }
 
-    @PostMapping("/SignOut")
+    @PostMapping("/logOut")
     public ResponseEntity<?> signOut() {
         ResponseCookie cleanCookie = ResponseCookie.from("AUTH_TOKEN", "")
             .httpOnly(true)

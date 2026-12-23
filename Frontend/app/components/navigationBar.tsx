@@ -18,7 +18,7 @@ export default function NavBar() {
   }, []);
 
   const handleSignOut = async() => {
-    await fetch("api/Auth/logout", {
+    await fetch("api/Auth/logOut", {
       method: "POST",
       credentials: "include"
     });
