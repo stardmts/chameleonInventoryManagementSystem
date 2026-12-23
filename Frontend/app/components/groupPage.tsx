@@ -10,8 +10,13 @@ interface Group {
     groupQuantity: number;
     groupCategories: string[];
     groupColours: string[];
-    groupSizes: string[];
+    groupSizes: CostumeSizeOption[];
     imageUrl: string[];
+}
+
+interface CostumeSizeOption {
+    name: string;
+    displayLabel: string;
 }
 
 
