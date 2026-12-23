@@ -64,10 +64,10 @@ export default function OrdersPage() {
               <button onClick = {() => {setOrders([]), loadOrders()}} className = "text-white bg-[#484848] border-2 border-white rounded-full p-1 font-['Calibri'] font-bold"> Clear Search </button>
             </div> 
             <div className = "flex flex-rowtext-sm text-white space-x-2 justify-center px-5">
-              <button className = "bg-[#323232] border-2 border-[#6dabe3] p-1 rounded-full transition-colors touch-manipulation active:bg-[#6dabe3] [@media(hover:hover)]:hover:bg-[#6dabe3] font-['Calibri'] font-bold"> Completed </button> {/*Filter to only costumes*/}
-              <button className = "bg-[#323232] border-2 border-[#ff1200] p-1 rounded-full transition-colors touch-manipulation active:bg-[#ff1200] [@media(hover:hover)]:hover:bg-[#ff1200] font-['Calibri'] font-bold"> In progress </button> {/*Filter to only props*/}
-              <button className = "bg-[#323232] border-2 border-[#e97187] p-1 rounded-full transition-colors touch-manipulation active:bg-[#e97187] [@media(hover:hover)]:hover:bg-[#e97187] font-['Calibri'] font-bold"> Not started </button> {/*Filter to only tools*/}
-              <button className = "bg-[#323232] border-2 border-[#d6de00] p-1 rounded-full transition-colors touch-manipulation active:bg-[#d6de00] [@media(hover:hover)]:hover:bg-[#d6de00] font-['Calibri'] font-bold"> Remove filters </button> {/*display all*/}
+              <button className = "bg-[#323232] border-2 border-[#6dabe3] p-1 rounded-full transition-colors touch-manipulation active:bg-[#6dabe3] [@media(hover:hover)]:hover:bg-[#6dabe3] font-['Calibri'] font-bold">COMPLETED</button>
+              <button className = "bg-[#323232] border-2 border-[#ff1200] p-1 rounded-full transition-colors touch-manipulation active:bg-[#ff1200] [@media(hover:hover)]:hover:bg-[#ff1200] font-['Calibri'] font-bold">IN PROGRESS</button>
+              <button className = "bg-[#323232] border-2 border-[#e97187] p-1 rounded-full transition-colors touch-manipulation active:bg-[#e97187] [@media(hover:hover)]:hover:bg-[#e97187] font-['Calibri'] font-bold">NOT STARTED</button>
+              <button className = "bg-[#323232] border-2 border-[#d6de00] p-1 rounded-full transition-colors touch-manipulation active:bg-[#d6de00] [@media(hover:hover)]:hover:bg-[#d6de00] font-['Calibri'] font-bold">REMOVE FILTERS</button>
               <button className = "text-white bg-[#323232] border-2 border-white rounded-full p-1 font-['Calibri'] font-bold">ADD ORDER</button> {/* HAVE POP UP TO CREATE NEW ORDER */}
             </div>
           </div>
