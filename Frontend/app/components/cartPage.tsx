@@ -170,8 +170,8 @@ export default function Cart() {
                   </div>
                 </div> )})) : (
                   <div className = "flex flex-col items-center w-full">
-                    <h1 className = "text-white text-[3rem] font-['Calibri'] font-bold text-left w-full items-center">YOUR CART IS EMPTY</h1>
-                    <button className = "border-2 border-white p-2 text-white rounded-full"> VIEW OUR COLLECTION </button>
+                    <h1 className = "text-white text-[3rem] font-['Calibri'] font-bold text-left w-full text-center">YOUR CART IS EMPTY</h1>
+                    <button className = "border-2 border-white p-2 text-white rounded-full font-['Calibri'] font-bold"> VIEW OUR COLLECTION </button>
                   </div>
               )}
         </div>
