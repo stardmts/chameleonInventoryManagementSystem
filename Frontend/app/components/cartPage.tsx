@@ -56,6 +56,12 @@ export default function Cart() {
 
   const items = Object.entries(cart?.cartItems ?? {});
 
+  const [quantities, setQuantities] = useState<Record<string, number>>({});
+
+  const updateQuantity = (costumeId: string, value: number) => {
+    setQuantities((prev) => ({ ...prev, [costumeId]: value }));
+  };
+
   return (
     <main className = "flex flex-col bg-[#262626] min-h-screen items-center w-full">  
         <h1 className = "text-white text-[3rem] font-['Calibri'] font-bold text-left w-[80%]">MY CART</h1>
@@ -63,13 +69,14 @@ export default function Cart() {
             {items.map(([itemId, quantity]) => (
             <div className = "border-2 border-[#323232] text-white w-[99%] rounded-xl"> 
                 <div className = "flex flex-row space-x-5 p-2">
-                    <img src = {costumes.find((costume) => costume.costumeId === itemId)?.imageUrls?.[0]} className = "w-[15%] h-[20%] rounded-xl"/>
+                    <img src = {costumes.find((costume) => costume.costumeId === itemId)?.imageUrls?.[0]} className = "w-[6%] h-[8%] rounded-xl"/>
                     <div className = "flex flex-col w-full">
                         <h1 className = "text-white text-[1.5rem] font-['Calibri'] font-bold text-left w-[80%]">{itemId}</h1>
                         <div className = "flex flex-row w-full font-['Calibri'] font-bold">
                             {costumes.find((costume) => costume.costumeId === itemId)?.name} | QUANTITY: {quantity} | COST PER ITEM: £{costumes.find((costume) => costume.costumeId === itemId)?.cost}
                         </div>
-                        <div className = "flex flex-row space-x-5 p-2">
+                        <div className = "flex flex-row space-x-5 p-2 justify-between">
+                          <input type = "number" min = "1" max = {costumes.find((costume) => costume.costumeId === itemId)?.quantity} value = {quantities[costumes.find((costume) => costume.costumeId === itemId)?.costumeId] ?? ""} onChange = {(e) => updateQuantity(costumes.find((costume) => costume.costumeId === itemId)?.costumeId, Number(e.target.value))} placeholder = "0" className = "bg-[#484848] lg:w-50 p-2 border-l-2 border-white"/>
                           <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 6h18"/>
                             <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
