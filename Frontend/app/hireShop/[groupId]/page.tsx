@@ -204,7 +204,7 @@ export default function productPage() {
                                     ))}
                                 </div>
                             </div>
-                            <div className = "flex flex-col bg-[#484848] rounded-[30] w-[60%] text-white space-y-10 items-center py-5">
+                            <div className = "flex flex-col bg-[#484848] rounded-[30] w-[60%] text-white space-y-10 py-5">
                                 <div className = "flex flex-row w-[90%] justify-between">
                                     <div className="flex flex-row gap-2 space-x-5 border-2 border-white p-2 text-white rounded-full font-['Calibri'] font-bold">
                                         <label> 
